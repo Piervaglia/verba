@@ -4,7 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Verba: hold a key, talk, it's written</title>
-<meta name="description" content="Free, open source dictation for the Mac. Hold a key, talk, let go: your words appear wherever your cursor is.">
+<meta name="description" content="Hold a key, talk, let go. Your words appear wherever you type. Free, open source dictation for the Mac.">
+<meta name="theme-color" content="#0f0f0e">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Verba">
+<meta property="og:url" content="__SITE_URL__/">
+<meta property="og:title" content="Verba: hold a key, talk, it's written">
+<meta property="og:description" content="Hold a key, talk, let go. Your words appear wherever you type. Free, open source dictation for the Mac.">
+<meta property="og:image" content="__SITE_URL__/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The yellow Verba ball with a voice wave inside, above the words: Verba. Hold a key. Talk. It's written.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="64x64" href="/favicon.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5CB4A'/%3E%3Cg fill='%23161616'%3E%3Crect x='17' y='26' width='5' height='12' rx='2.5'/%3E%3Crect x='25' y='20' width='5' height='24' rx='2.5'/%3E%3Crect x='33' y='15' width='5' height='34' rx='2.5'/%3E%3Crect x='41' y='22' width='5' height='20' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
@@ -25,13 +38,34 @@
   p, li, dd, summary { text-wrap: pretty; }
   h1, h2, h3, dt, .lead, .points p, .yes dd, .note, .swatch-note, footer p, details p, .steps span, .mobile-note, .key-hint { text-wrap: balance; }
   a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--faint); transition: text-decoration-color .2s; }
-  a:hover { text-decoration-color: currentColor; }
+  a:hover { text-decoration-color: var(--accent); }
   b { font-weight: 600; }
   ::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
   section { margin-top: 120px; }
   h1, h2 { font-family: -apple-system-headline, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; }
   h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; margin: 0 0 32px; font-weight: 700; }
   .muted { color: var(--muted); }
+
+  /* 0. The bar on top: the ball and Download join it once the top of the page is gone */
+  html { scroll-padding-top: 80px; }
+  .bar { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: background .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s; }
+  .bar.on { background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
+  .bar-in { max-width: 768px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .brand, .bar .btn { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease), background .5s var(--ease), box-shadow .2s var(--ease); }
+  .bar.on .brand, .bar.on .btn { opacity: 1; transform: none; pointer-events: auto; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 -apple-system, sans-serif; letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
+  .brand .ball { width: 28px; height: 28px; gap: 2px; box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 40%, transparent); }
+  .brand .ball i { width: 2.5px; animation-duration: 1.8s; }
+  .brand .ball i:nth-child(1) { height: 5px; } .brand .ball i:nth-child(2) { height: 9px; } .brand .ball i:nth-child(3) { height: 13px; }
+  .brand .ball i:nth-child(4) { height: 8px; } .brand .ball i:nth-child(5) { height: 4px; }
+  .bar-r { display: flex; align-items: center; gap: 8px; }
+  .gh { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border-radius: 9px; color: var(--muted); text-decoration: none; font: 600 14px/1 -apple-system, sans-serif; transition: color .2s, background .2s; }
+  .gh:hover { color: var(--ink); background: var(--surface); }
+  .gh svg { width: 18px; height: 18px; fill: currentColor; }
+  .bar .btn { padding: 9px 14px; border-radius: 9px; font-size: 14px; gap: 7px; }
+  .bar .btn svg { width: 13px; height: 13px; }
+  .changed { animation: pop .5s var(--ease); }
+  @keyframes pop { 40% { transform: scale(1.18); } }
 
   /* 1. What it is */
   .hero { display: flex; align-items: center; gap: 20px; }
@@ -133,7 +167,7 @@
   .yes div:last-child { border-bottom: 1px solid var(--line); }
   .yes dt { font-weight: 600; }
   .yes dd { margin: 0; color: var(--muted); }
-  .yes dd b { color: var(--ink); }
+  .yes dd b { color: var(--accent); font-weight: 650; transition: color .5s var(--ease); }
 
   /* 5. Install */
   .tabs { display: inline-flex; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 3px; margin-bottom: 24px; }
@@ -145,7 +179,7 @@
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 14px; }
   .steps li { display: grid; grid-template-columns: 28px 1fr; counter-increment: s; }
-  .steps li::before { content: counter(s); font-weight: 700; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .steps li::before { content: counter(s); font-weight: 700; color: var(--accent); font-variant-numeric: tabular-nums; transition: color .5s var(--ease); }
   kbd { font: 600 13px/1 -apple-system, sans-serif; border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 6px; padding: 3px 6px; background: var(--surface); white-space: nowrap; }
   .cmd { display: flex; align-items: center; gap: 10px; background: #1d1d1f; color: #f4f4f2; border-radius: 12px; padding: 12px 12px 12px 18px; margin: 18px 0 0; }
   .cmd code { font: 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace; flex: 1; min-width: 0; overflow-wrap: anywhere; }
@@ -159,7 +193,7 @@
   summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 6px 4px 0 0; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg); transition: transform .3s var(--ease); }
-  details[open] summary::after { transform: rotate(225deg); margin-top: 10px; }
+  details[open] summary::after { transform: rotate(225deg); margin-top: 10px; border-color: var(--accent); }
   details p { color: var(--muted); margin: -4px 0 18px; font-size: 16px; animation: fade .3s var(--ease); }
   details code { font: 13.5px ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 
@@ -177,6 +211,7 @@
     h1 { font-size: 31px; }
     .lead { font-size: 18px; }
     .actions { display: none; } .mobile-note { display: block; }
+    .bar .btn { display: none; } .bar-in { height: 54px; }
     .demo-body { padding: 24px; }
     .k { width: 54px; } .k:nth-child(4) { display: none; }
     .points { grid-template-columns: 1fr; gap: 28px; }
@@ -191,14 +226,23 @@
 </style>
 </head>
 <body>
-<main>
+<nav class="bar" id="bar" aria-label="Verba">
+  <div class="bar-in">
+    <a class="brand" href="#top" aria-label="Back to the top"><span class="ball" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>Verba</a>
+    <div class="bar-r">
+      <a class="gh" href="https://github.com/Piervaglia/verba"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg><span>GitHub</span></a>
+      <a class="btn get" href="__SITE_URL__/Verba.zip"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>Download</a>
+    </div>
+  </div>
+</nav>
+<main id="top">
   <header class="hero">
     <div class="ball" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h1>Verba. <span>Hold a key. Talk. It's&nbsp;written.</span></h1>
   </header>
   <p class="lead">Dictation for your Mac, as simple as it gets.<br class="d"> <b>Free</b>, <b>open source</b>, and yours to change.</p>
   <div class="actions">
-    <a class="btn" id="download" href="__SITE_URL__/Verba.zip">
+    <a class="btn get" id="download" href="__SITE_URL__/Verba.zip">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
       Download for Mac
     </a>
@@ -318,6 +362,10 @@
       <p>New versions show up in the menu bar icon: one click, and each one is signed by its maker. To remove Verba, quit it and move it to the Bin. To forget your words and history too: <code>rm -rf ~/Library/Application\ Support/Verba</code></p>
     </details>
     <details>
+      <summary>Why "Verba"?</summary>
+      <p>It is Latin for "words". The old saying goes <i>verba volant, scripta manent</i>: spoken words fly away, written ones stay. Verba catches them on the&nbsp;way.</p>
+    </details>
+    <details>
       <summary>What else is out there?</summary>
       <p>The Mac's own Dictation is free and built in. <a href="https://wisprflow.ai">Wispr Flow</a> and <a href="https://superwhisper.com">Superwhisper</a> are polished and paid. <a href="https://tryvoiceink.com">VoiceInk</a> and <a href="https://github.com/cjpais/Handy">Handy</a> are open source too.</p>
     </details>
@@ -326,7 +374,6 @@
   <footer>
     <p>Made by Pierluigi Vagliante, from his brother Francesco's Detta and the open source <a href="https://github.com/watzon/pindrop">pindrop</a>. MIT licence: use it, change it, pass it&nbsp;on.</p>
     <p><a href="https://github.com/Piervaglia/verba">Code on GitHub</a> · <a href="https://github.com/Piervaglia/verba/issues/new">Ideas and bugs</a></p>
-    <p><i>Verba</i> is Latin for "words": <i>verba volant, scripta manent</i>, spoken words fly, written ones&nbsp;stay.</p>
   </footer>
 </main>
 <script>
@@ -340,7 +387,13 @@
     swatches.forEach(s => s.setAttribute("aria-pressed", String(s.dataset.c === c)));
     try { localStorage.setItem("verba-accent", c); } catch {}
   }
-  swatches.forEach(s => s.addEventListener("click", () => paint(s.dataset.c)));
+  function pop(el) { el.classList.remove("changed"); void el.offsetWidth; el.classList.add("changed"); }
+  swatches.forEach(s => s.addEventListener("click", () => { paint(s.dataset.c); document.querySelectorAll(".brand .ball, .bar .btn").forEach(pop); }));
+
+  // The bar fills in once the big title and its Download button have scrolled away.
+  const bar = $("bar");
+  new IntersectionObserver(([e]) => bar.classList.toggle("on", !e.isIntersecting), { rootMargin: "-60px 0px 0px 0px" })
+    .observe(document.querySelector(matchMedia("(max-width: 680px)").matches ? ".lead" : ".actions"));
   try { const saved = localStorage.getItem("verba-accent"); if (saved && swatches.some(s => s.dataset.c === saved)) paint(saved); } catch {}
 
   // No widows: if a block's last line is short, carry one more word down to it, then another.
@@ -401,14 +454,14 @@
     $("copy").textContent = "Copied"; setTimeout(() => ($("copy").textContent = "Copy"), 1600);
   });
   // Downloading: show what comes next.
-  $("download").addEventListener("click", () => setTimeout(() => { select(tabs[0]); $("install").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 400));
+  document.querySelectorAll(".get").forEach(b => b.addEventListener("click", () => setTimeout(() => { select(tabs[0]); $("install").scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 400)));
 
   // Sections settle in as they arrive.
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("seen"), io.unobserve(e.target))), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
   // The demo: plays by itself; press and hold the drawn fn key (browsers cannot see the real one; Control stands in).
-  const lines = [
+  const takes = [
     ["Mail", "Hi Sam, Friday works for me. Shall we say one o'clock?"],
     ["Messages", "On my way, ten minutes!"],
     ["Notes", "Comprar pan, llamar a mamá y reservar el tren del sábado."],
@@ -418,11 +471,11 @@
   let next = 0, holding = false, auto = true, busy = false;
   const idle = hint.innerHTML;
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  function down() { if (holding || busy) return; holding = true; out.textContent = ""; app.textContent = lines[next][0]; key.classList.add("down"); wave.classList.add("on"); hint.textContent = "Listening… let go when you are done."; }
+  function down() { if (holding || busy) return; holding = true; out.textContent = ""; app.textContent = takes[next][0]; key.classList.add("down"); wave.classList.add("on"); hint.textContent = "Listening… let go when you are done."; }
   async function up() {
     if (!holding) return; holding = false; busy = true;
     key.classList.remove("down"); wave.classList.remove("on"); hint.textContent = "Written where the cursor is.";
-    const [, text] = lines[next]; next = (next + 1) % lines.length;
+    const [, text] = takes[next]; next = (next + 1) % takes.length;
     for (const w of text.split(" ")) {
       if (out.childNodes.length) out.appendChild(document.createTextNode(" "));
       const span = document.createElement("span"); span.className = "word"; span.textContent = w; out.appendChild(span); await wait(reduce ? 0 : 60);
@@ -435,7 +488,7 @@
   addEventListener("pointerup", () => up());
   addEventListener("blur", () => up());
   (async function play() {
-    if (reduce) { out.textContent = lines[0][1]; return; }
+    if (reduce) { out.textContent = takes[0][1]; return; }
     await wait(1200);
     while (auto) {
       down(); await wait(1700); if (!auto) break; await up(); await wait(2600);

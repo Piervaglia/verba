@@ -51,7 +51,7 @@ ditto -c -k --keepParent build/Verba.app "$OUT/Verba.zip"
 SIGNATURE="$(swift scripts/sign_update.swift sign "$KEY" "$OUT/Verba.zip")"
 sed "s#__SITE_URL__#$SITE_URL#g" scripts/install.sh > "$OUT/install.sh"
 sed -e "s#__SITE_URL__#$SITE_URL#g" -e "s#__VERSION__#$VERSION#g" site/index.html > "$OUT/index.html"
-[ -f site/robots.txt ] && cp site/robots.txt "$OUT/"
+cp site/robots.txt site/*.png "$OUT/"
 # Written by Python so quotes or line breaks in the notes cannot break the file every
 # installed copy reads.
 VERSION="$VERSION" BUILD="$BUILD" NOTES="$NOTES" SIGNATURE="$SIGNATURE" python3 -c '
