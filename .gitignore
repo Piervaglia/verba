@@ -1,0 +1,20 @@
+.DS_Store
+DerivedData/
+build/
+*.xcuserstate
+xcuserdata/
+*.xcscmblueprint
+DerivedData-dist/
+.build/
+
+# Release output
+dist/
+
+# Personal, never shared
+CLAUDE.local.md
+archive/LEGGIMI-*
+archive/PIANO-*
+
+# Working screenshots of the site
+archive/*.jpg
+.claude/
