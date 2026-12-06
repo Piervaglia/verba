@@ -18,3 +18,4 @@ archive/PIANO-*
 # Working screenshots of the site
 archive/*.jpg
 .claude/
+archive/*.png
