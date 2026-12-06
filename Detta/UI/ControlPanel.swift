@@ -615,7 +615,7 @@ struct ControlStageContent: View {
 struct ControlContent: View {
     @ObservedObject var model: ControlModel
 
-    private var voiceColor: Color { Color(nsColor: model.isVerbatim ? .systemTeal : .systemYellow) }
+    private var voiceColor: Color { model.isVerbatim ? Color(nsColor: .systemTeal) : Accent.current.color }
 
     var body: some View {
         content

@@ -840,7 +840,7 @@ private struct IndicatorView: View {
                 // its own rather than a word. Teal, not white: rendered on a light backdrop a
                 // white dot all but vanished into the glass.
                 VoiceOrb(level: model.level, latched: model.latched,
-                         color: Color(nsColor: model.mode == .raw ? .systemTeal : .systemYellow))
+                         color: model.mode == .raw ? Color(nsColor: .systemTeal) : Accent.current.color)
             }
         }
         .frame(width: 22, height: 22)

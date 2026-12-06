@@ -22,7 +22,7 @@ enum Portable {
         "learnFromCorrections", "pendingFixes",
         "floatingControl", "controlShowsAtRest", "controlPosition", "controlShowsGuides", "controlMagnetsEverywhere",
         "soundEnabled", "startSound", "stopSound", "learnedSound", "soundVolume", "edgeGlow",
-        "edgeLightWarmth", "edgeLightStrength", "edgeLightSize", "edgeLightGrain", "edgeLightLiveliness", "edgeLightFadeIn",
+        "accentColour", "edgeLightWarmth", "edgeLightStrength", "edgeLightSize", "edgeLightGrain", "edgeLightLiveliness", "edgeLightFadeIn",
         "edgeLightNoiseGate",
     ]
 

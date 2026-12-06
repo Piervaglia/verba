@@ -44,6 +44,7 @@ check:
 		Detta/UI/ControlPlacement.swift \
 		Detta/UI/RadialLayout.swift \
 		Detta/UI/EdgeGlowArt.swift \
+		Detta/UI/Accent.swift \
 		Detta/Audio/SpeechBand.swift \
 		Detta/Context/Replacements.swift \
 		Detta/Output/Delivery.swift \

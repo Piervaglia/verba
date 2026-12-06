@@ -175,6 +175,7 @@ private struct GeneralSettings: View {
     @State private var controlAtRest = FloatingControl.showsAtRest
     @State private var edgeGlow = EdgeGlow.isEnabled
     @State private var glowLook = EdgeGlowArt.Look.load()
+    @State private var accent = Accent.current
     @State private var controlGuides = FloatingControl.showsGuides
     @State private var controlEverywhere = FloatingControl.magnetsEverywhere
     @State private var controlFling = FloatingControl.flingSeconds
@@ -384,6 +385,18 @@ private struct GeneralSettings: View {
 
     @ViewBuilder
     private var lookSections: some View {
+        Section {
+            AccentPicker(selection: $accent)
+                .onChange(of: accent) { _, new in
+                    Accent.current = new
+                    EdgeGlow.current?.preview(seconds: 2.5)
+                }
+        } header: {
+            Text("Colour")
+        } footer: {
+            Footnote("The voice in the ball and the light round the screen.")
+        }
+
         if FloatingControl.isEnabled {
             Section {
                 Toggle("Keep the ball on screen between dictations", isOn: $controlAtRest)
@@ -412,9 +425,9 @@ private struct GeneralSettings: View {
             Toggle("Light up the edges of the screen", isOn: $edgeGlow)
                 .onChange(of: edgeGlow) { _, new in EdgeGlow.isEnabled = new }
             if edgeGlow {
-                GlowSlider(title: "Colour", low: "Yellow", high: "Orange", value: $glowLook.warmth, range: 0...1) {
+                GlowSlider(title: "Warmth", low: "Cooler", high: "Warmer", value: $glowLook.warmth, range: 0...1) {
                     Capsule()
-                        .fill(LinearGradient(colors: EdgeGlowArt.ring(warmth: glowLook.warmth).map { Color(cgColor: $0) },
+                        .fill(LinearGradient(colors: EdgeGlowArt.ring(warmth: glowLook.warmth, accent: accent).map { Color(cgColor: $0) },
                                              startPoint: .leading, endPoint: .trailing))
                         .frame(width: 44, height: 8)
                 }
@@ -1441,6 +1454,35 @@ private struct RuleHeader<Detail: View>: View {
                 }
                 detail
             }
+        }
+    }
+}
+
+
+/// Seven round swatches in a row, the chosen one ringed. The same seven as on the website.
+private struct AccentPicker: View {
+    @Binding var selection: Accent
+
+    var body: some View {
+        HStack(spacing: 12) {
+            ForEach(Accent.allCases) { accent in
+                Button {
+                    withAnimation(.easeOut(duration: 0.2)) { selection = accent }
+                } label: {
+                    Circle()
+                        .fill(accent.color)
+                        .frame(width: 22, height: 22)
+                        .padding(3)
+                        .overlay(Circle().strokeBorder(selection == accent ? accent.color : .clear, lineWidth: 2))
+                        .contentShape(Circle())
+                }
+                .buttonStyle(.plain)
+                .help(accent.name)
+                .accessibilityLabel(accent.name)
+                .accessibilityAddTraits(selection == accent ? .isSelected : [])
+            }
+            Spacer()
+            Text(selection.name).foregroundStyle(.secondary)
         }
     }
 }

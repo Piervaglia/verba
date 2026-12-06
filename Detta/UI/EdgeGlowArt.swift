@@ -226,8 +226,10 @@ enum EdgeGlowArt {
         return color(a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t, a[3] + (b[3] - a[3]) * t)
     }
 
-    static func ring(warmth: Double) -> [CGColor] {
-        zip(yellowRing, orangeRing).map { blend($0, $1, warmth) }
+    /// The ring in the chosen colour: the yellow-to-orange blend, turned round the wheel.
+    static func ring(warmth: Double, accent: Accent = .current) -> [CGColor] {
+        let turn = accent.hueTurn, scale = accent.saturationScale
+        return zip(yellowRing, orangeRing).map { Accent.turn(blend($0, $1, warmth), by: turn, saturation: scale) }
     }
 
     // MARK: - The shape

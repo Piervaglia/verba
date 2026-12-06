@@ -8,7 +8,7 @@ From the least effort to the most.
 |---|---|
 | Another key, or the language | Settings › General |
 | Names and words it should know | Settings › Dictionary, or fix a word once after dictating |
-| The ball, the glow round the screen, the sounds | Settings › Look |
+| The colour (seven to pick from), the ball, the glow, the sounds | Settings › Look |
 | AI rewrite, privacy, engine | Settings › AI |
 | How each app is written (chat, mail, terminal…) | Settings › Styles |
 | Same setup on another Mac, or for a friend | Settings › Advanced › Export / Import |
@@ -31,7 +31,8 @@ friend imports. It never carries what was said, recordings or keys.
 Open the folder in Claude Code and say what you want; `CLAUDE.md` tells it how the project is
 built and checked. Common changes:
 
-- **Accent colour.**
+- **Accent colour.** The seven choices live in `UI/Accent.swift`: add a case and its colour there, and the ball, the glow and the picker follow. The website's swatches (`site/index.html`) list the same seven.
+- **Other yellows.**
   - The ball and its menu: `UI/FloatingControl.swift`, `UI/RadialMenu.swift`.
   - The glow: `UI/EdgeGlowArt.swift`, function `ring(warmth:)`.
   - The yellow of the welcome guide and the AI page: `Settings/Onboarding.swift`,
