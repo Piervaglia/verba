@@ -22,15 +22,15 @@
     font-optical-sizing: auto; font-kerning: normal; text-rendering: optimizeLegibility;
   }
   main { max-width: 768px; margin: 0 auto; padding: 88px 24px 64px; }
-  p, li, dd { text-wrap: pretty; }
-  h1, h2, dt, summary { text-wrap: balance; }
+  p, li, dd, summary { text-wrap: pretty; }
+  h1, h2, h3, dt, .lead, .points p, .yes dd, .note, .swatch-note, footer p, details p, .steps span, .mobile-note, .key-hint { text-wrap: balance; }
   a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--faint); transition: text-decoration-color .2s; }
   a:hover { text-decoration-color: currentColor; }
   b { font-weight: 600; }
   ::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
   section { margin-top: 120px; }
   h1, h2 { font-family: -apple-system-headline, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; }
-  h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.024em; margin: 0 0 32px; font-weight: 700; }
+  h2 { font-size: 32px; line-height: 1.1; letter-spacing: -.028em; margin: 0 0 32px; font-weight: 700; }
   .muted { color: var(--muted); }
 
   /* 1. What it is */
@@ -108,10 +108,16 @@
   .wave i:nth-child(2) { animation-delay: -.3s; } .wave i:nth-child(3) { animation-delay: -.6s; }
   .wave i:nth-child(4) { animation-delay: -.15s; } .wave i:nth-child(5) { animation-delay: -.45s; }
 
-  /* 3. Three facts */
-  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0; }
-  .three dt { font-weight: 650; margin-bottom: 4px; }
-  .three dd { margin: 0; color: var(--muted); font-size: 16px; }
+  /* 3. Four points */
+  .points { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 40px 56px; }
+  .points li { display: grid; grid-template-columns: 44px 1fr; gap: 18px; align-items: start; }
+  .ico {
+    width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    background: color-mix(in srgb, var(--accent) 13%, transparent); color: var(--accent); transition: color .5s var(--ease), background .5s var(--ease);
+  }
+  .ico svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .points h3 { font-size: 17px; line-height: 1.3; margin: 1px 0 4px; font-weight: 650; letter-spacing: -.01em; }
+  .points p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.5; }
 
   /* 4. Make it yours */
   .swatches { display: flex; gap: 12px; margin: 0 0 40px; flex-wrap: wrap; align-items: center; }
@@ -173,7 +179,8 @@
     .actions { display: none; } .mobile-note { display: block; }
     .demo-body { padding: 24px; }
     .k { width: 54px; } .k:nth-child(4) { display: none; }
-    .three { grid-template-columns: 1fr; gap: 20px; }
+    .points { grid-template-columns: 1fr; gap: 28px; }
+    br.d { display: none; }
     .yes div { grid-template-columns: 1fr; gap: 4px; }
     section { margin-top: 80px; }
   }
@@ -189,7 +196,7 @@
     <div class="ball" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h1>Verba. <span>Hold a key. Talk. It's&nbsp;written.</span></h1>
   </header>
-  <p class="lead">Dictation for your Mac, made as simple as it gets. <b>Free</b>, <b>open&nbsp;source</b>, and yours to&nbsp;change.</p>
+  <p class="lead">Dictation for your Mac, as simple as it gets.<br class="d"> <b>Free</b>, <b>open source</b>, and yours to change.</p>
   <div class="actions">
     <a class="btn" id="download" href="__SITE_URL__/Verba.zip">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
@@ -217,11 +224,24 @@
   </div>
 
   <section class="reveal">
-    <dl class="three">
-      <div><dt>Any app</dt><dd>If there is a cursor, Verba writes there: mail, chat, notes, the browser.</dd></div>
-      <div><dt>Stays on your Mac</dt><dd>Your Mac turns your voice into text. No account, nothing to pay.</dd></div>
-      <div><dt>Many languages</dt><dd>English, Spanish, French, German, Portuguese, Italian, Catalan.</dd></div>
-    </dl>
+    <ul class="points">
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="7" height="7" rx="2"/><rect x="13.5" y="13.5" width="7" height="7" rx="2"/></svg></span>
+        <div><h3>Any app</h3><p>If you can type there, you can talk&nbsp;there.</p></div>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8.5 10.5V7.5a3.5 3.5 0 0 1 7 0v3"/></svg></span>
+        <div><h3>Private</h3><p>Your voice is turned into text on your&nbsp;Mac.</p></div>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17"/></svg></span>
+        <div><h3>Seven languages</h3><p>English, Español, Français, Deutsch and&nbsp;more.</p></div>
+      </li>
+      <li>
+        <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="11" rx="2"/><path d="M12 9.5v11M4 14h16M12 9.5C10.5 6 7 5.5 7 7.8 7 9.2 9.5 9.5 12 9.5Zm0 0c1.5-3.5 5-4 5-1.7 0 1.4-2.5 1.7-5 1.7Z"/></svg></span>
+        <div><h3>Free</h3><p>No account, no subscription, no&nbsp;catch.</p></div>
+      </li>
+    </ul>
   </section>
 
   <section class="reveal" id="yours">
@@ -234,14 +254,14 @@
       <button class="swatch" style="--c:#a08cf6" data-c="#a08cf6" aria-label="Violet" aria-pressed="false"></button>
       <button class="swatch" style="--c:#5eaaf2" data-c="#5eaaf2" aria-label="Blue" aria-pressed="false"></button>
       <button class="swatch" style="--c:#4ec9a2" data-c="#4ec9a2" aria-label="Mint" aria-pressed="false"></button>
-      <span class="swatch-note">Pick one. The app has the same&nbsp;choice.</span>
+      <span class="swatch-note">Try one. The app has the same&nbsp;seven.</span>
     </div>
     <dl class="yes">
-      <div><dt>Can I use another key?</dt><dd><b>Yes.</b> fn is the default; Control, right ⌥ or right ⌘ work too.</dd></div>
-      <div><dt>Can I teach it names and words?</dt><dd><b>Yes.</b> Fix a word once and it remembers.</dd></div>
-      <div><dt>Something I don't like?</dt><dd><b>Change it.</b> The code is <a href="https://github.com/Piervaglia/verba">on GitHub</a>, free to take.</dd></div>
-      <div><dt>Can I add a feature?</dt><dd><b>Yes.</b> Open the code with any AI assistant and say what you want. That is how Verba was&nbsp;made.</dd></div>
-      <div><dt>Can I suggest something?</dt><dd><b>Yes.</b> <a href="https://github.com/Piervaglia/verba/issues/new">Send an idea</a>, a bug, a word it keeps getting&nbsp;wrong.</dd></div>
+      <div><dt>Can I use another key?</dt><dd><b>Yes.</b> fn by default, or Control, right&nbsp;⌥, right&nbsp;⌘.</dd></div>
+      <div><dt>Can I teach it names and words?</dt><dd><b>Yes.</b> Correct a word once and it&nbsp;sticks.</dd></div>
+      <div><dt>Something I don't like?</dt><dd><b>Change it.</b> The code is <a href="https://github.com/Piervaglia/verba">on GitHub</a>, free to&nbsp;take.</dd></div>
+      <div><dt>Can I add a feature?</dt><dd><b>Yes.</b> Ask any AI assistant to build it. That is how Verba was&nbsp;made.</dd></div>
+      <div><dt>Can I suggest something?</dt><dd><b>Yes.</b> <a href="https://github.com/Piervaglia/verba/issues/new">Send an idea</a>, a bug, or a word it keeps getting&nbsp;wrong.</dd></div>
     </dl>
   </section>
 
@@ -259,7 +279,7 @@
         <li><span>In <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</span></li>
         <li><span>Verba appears in the menu bar, top right, and a short welcome walks you&nbsp;through.</span></li>
       </ol>
-      <p class="note">The warning shows once, because Verba is made by one person and not registered with Apple. Prefer no warning? Use&nbsp;Terminal.</p>
+      <p class="note">The warning comes once: Verba is made by one person and not registered with Apple. Rather skip it? Use&nbsp;Terminal.</p>
     </div>
     <div class="panel" id="p-terminal" role="tabpanel">
       <ol class="steps">
@@ -267,7 +287,7 @@
         <li><span>Paste this line and press <kbd>Return</kbd>. Verba opens by&nbsp;itself.</span></li>
       </ol>
       <div class="cmd"><code id="cmd">curl -fsSL __SITE_URL__/install.sh | sh</code><button type="button" id="copy">Copy</button></div>
-      <p class="note">Same app, no warning, no password. <a href="__SITE_URL__/install.sh">Read the script</a> if you&nbsp;like.</p>
+      <p class="note">Same app. No warning, no password. <a href="__SITE_URL__/install.sh">Read the script</a> first, if you&nbsp;like.</p>
     </div>
   </section>
 
@@ -304,7 +324,8 @@
   </section>
 
   <footer>
-    <p>Made by Pierluigi Vagliante, starting from his brother Francesco's Detta and the open source <a href="https://github.com/watzon/pindrop">pindrop</a>. MIT licence: use it, change it, pass it on. <a href="https://github.com/Piervaglia/verba">Code</a> · <a href="https://github.com/Piervaglia/verba/issues/new">Ideas and bugs</a></p>
+    <p>Made by Pierluigi Vagliante, from his brother Francesco's Detta and the open source <a href="https://github.com/watzon/pindrop">pindrop</a>. MIT licence: use it, change it, pass it&nbsp;on.</p>
+    <p><a href="https://github.com/Piervaglia/verba">Code on GitHub</a> · <a href="https://github.com/Piervaglia/verba/issues/new">Ideas and bugs</a></p>
     <p><i>Verba</i> is Latin for "words": <i>verba volant, scripta manent</i>, spoken words fly, written ones&nbsp;stay.</p>
   </footer>
 </main>
@@ -322,11 +343,53 @@
   swatches.forEach(s => s.addEventListener("click", () => paint(s.dataset.c)));
   try { const saved = localStorage.getItem("verba-accent"); if (saved && swatches.some(s => s.dataset.c === saved)) paint(saved); } catch {}
 
+  // No widows: if a block's last line is short, carry one more word down to it, then another.
+  const blocks = [...document.querySelectorAll("main p:not(.key-hint), main dd, main li > span, main summary, .points p")]
+    .filter(el => !el.closest(".demo"));
+  blocks.forEach(el => (el.dataset.html = el.innerHTML));
+  function lines(el) {
+    const r = document.createRange(); r.selectNodeContents(el);
+    const rows = new Map();
+    for (const b of r.getClientRects()) {
+      if (b.width < 1) continue;
+      const k = Math.round(b.bottom);
+      const row = rows.get(k) || { l: Infinity, r: -Infinity };
+      row.l = Math.min(row.l, b.left); row.r = Math.max(row.r, b.right); rows.set(k, row);
+    }
+    return [...rows.entries()].sort((a, b) => a[0] - b[0]).map(([, v]) => v.r - v.l);
+  }
+  function glue(el, n) {
+    const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    for (let i = nodes.length - 1; i >= 0 && n > 0; i--) {
+      const t = nodes[i].nodeValue.replace(/\s+$/, "");
+      let chars = [...t];
+      for (let j = chars.length - 1; j >= 0 && n > 0; j--) if (chars[j] === " ") { chars[j] = "\u00a0"; n--; }
+      nodes[i].nodeValue = chars.join("") + nodes[i].nodeValue.slice(t.length);
+    }
+  }
+  function unwidow() {
+    for (const el of blocks) {
+      if (!el.offsetParent && !el.closest("details")) continue;
+      el.innerHTML = el.dataset.html;
+      const width = el.getBoundingClientRect().width;
+      for (let n = 1; n <= 6; n++) {
+        const ls = lines(el);
+        if (ls.length < 2 || ls[ls.length - 1] >= width * 0.38) break;
+        el.innerHTML = el.dataset.html; glue(el, n);
+      }
+    }
+  }
+  let resizing; addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(unwidow, 120); });
+  document.fonts.ready.then(unwidow);
+  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", unwidow));
+
   // Install tabs, with a sliding pill.
   const tabs = [...document.querySelectorAll('[role="tab"]')], pill = document.querySelector(".tabs .pill");
   function select(tab) {
     tabs.forEach(t => { const on = t === tab; t.setAttribute("aria-selected", on); $(t.dataset.panel).classList.toggle("on", on); });
     pill.style.width = tab.offsetWidth + "px"; pill.style.transform = `translateX(${tab.offsetLeft - 3}px)`;
+    unwidow();
   }
   tabs.forEach(t => t.addEventListener("click", () => select(t)));
   addEventListener("load", () => select(tabs[0]));
