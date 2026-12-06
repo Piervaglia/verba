@@ -24,7 +24,7 @@
     color-scheme: dark;
     --bg: #0f0f0e; --surface: #181817; --raised: #252523; --ink: #f4f3ef; --muted: #a8a69f; --faint: #75736c; --line: #262624;
     --accent: #f5cb4a; --on-accent: #161616;
-    --ease: cubic-bezier(.2, .8, .2, 1);
+    --ease: cubic-bezier(.22, 1, .36, 1); --slow: .6s;
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
@@ -34,9 +34,9 @@
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
     font-optical-sizing: auto; font-kerning: normal; text-rendering: optimizeLegibility;
   }
-  main { max-width: 768px; margin: 0 auto; padding: 88px 24px 64px; }
+  main { max-width: 880px; margin: 0 auto; padding: 88px 24px 64px; }
   p, li, dd, summary { text-wrap: pretty; }
-  h1, h2, h3, dt, .lead, .points p, .yes dd, .note, .swatch-note, footer p, details p, .steps span, .mobile-note, .key-hint { text-wrap: balance; }
+  h1, h2, h3, dt, .swatch-note, .mobile-note, .key-hint { text-wrap: balance; }
   a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--faint); transition: text-decoration-color .2s; }
   a:hover { text-decoration-color: var(--accent); }
   b { font-weight: 600; }
@@ -48,21 +48,22 @@
 
   /* 0. The bar on top: the ball and Download join it once the top of the page is gone */
   html { scroll-padding-top: 80px; }
-  .bar { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: background .35s var(--ease), border-color .35s var(--ease), backdrop-filter .35s; }
+  .bar { position: fixed; inset: 0 0 auto; z-index: 10; border-bottom: 1px solid transparent; transition: background .5s var(--ease), border-color .5s var(--ease); }
   .bar.on { background: color-mix(in srgb, var(--bg) 72%, transparent); border-bottom-color: color-mix(in srgb, var(--line) 80%, transparent); -webkit-backdrop-filter: blur(20px) saturate(170%); backdrop-filter: blur(20px) saturate(170%); }
-  .bar-in { max-width: 768px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
-  .brand, .bar .btn { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .35s var(--ease), transform .35s var(--ease), background .5s var(--ease), box-shadow .2s var(--ease); }
-  .bar.on .brand, .bar.on .btn { opacity: 1; transform: none; pointer-events: auto; }
+  .bar-in { max-width: 880px; margin: 0 auto; padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; }
+  .brand, .bar .btn, .bar .gh { opacity: 0; transform: translateY(-6px); pointer-events: none; transition: opacity .5s var(--ease), transform .5s var(--ease), background var(--slow) var(--ease), color .25s, box-shadow .3s var(--ease); }
+  .bar.on .brand, .bar.on .btn, .bar.on .gh { opacity: 1; transform: none; pointer-events: auto; }
+  .bar.on .gh { transition-delay: .04s; } .bar.on .btn { transition-delay: .08s; }
   .brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 -apple-system, sans-serif; letter-spacing: -.02em; text-decoration: none; color: var(--ink); }
   .brand .ball { width: 28px; height: 28px; gap: 2px; box-shadow: 0 2px 10px color-mix(in srgb, var(--accent) 40%, transparent); }
   .brand .ball i { width: 2.5px; animation-duration: 1.8s; }
   .brand .ball i:nth-child(1) { height: 5px; } .brand .ball i:nth-child(2) { height: 9px; } .brand .ball i:nth-child(3) { height: 13px; }
   .brand .ball i:nth-child(4) { height: 8px; } .brand .ball i:nth-child(5) { height: 4px; }
   .bar-r { display: flex; align-items: center; gap: 8px; }
-  .gh { display: flex; align-items: center; gap: 7px; height: 34px; padding: 0 11px; border-radius: 9px; color: var(--muted); text-decoration: none; font: 600 14px/1 -apple-system, sans-serif; transition: color .2s, background .2s; }
+  .gh { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px 10px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--raised); color: var(--muted); text-decoration: none; font: 650 14px/1 -apple-system, sans-serif; }
   .gh:hover { color: var(--ink); background: var(--surface); }
-  .gh svg { width: 18px; height: 18px; fill: currentColor; }
-  .bar .btn { padding: 9px 14px; border-radius: 9px; font-size: 14px; gap: 7px; }
+  .gh svg { width: 14px; height: 14px; fill: currentColor; }
+  .bar .btn { padding: 9px 14px 10px; border-radius: 9px; font-size: 14px; gap: 7px; }
   .bar .btn svg { width: 13px; height: 13px; }
   .changed { animation: pop .5s var(--ease); }
   @keyframes pop { 40% { transform: scale(1.18); } }
@@ -88,10 +89,10 @@
   .lead b { color: var(--ink); font-weight: 600; }
   .actions { display: flex; align-items: center; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
   .btn {
-    display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 14px 22px;
+    display: inline-flex; align-items: center; gap: 10px; border: 0; border-radius: 12px; padding: 14px 22px 16px;
     font: 650 17px/1 -apple-system, sans-serif; background: var(--accent); color: var(--on-accent);
     text-decoration: none; cursor: pointer;
-    transition: transform .2s var(--ease), box-shadow .2s var(--ease), background .5s var(--ease);
+    transition: transform .35s var(--ease), box-shadow .35s var(--ease), background var(--slow) var(--ease);
   }
   .btn:hover { transform: translateY(-1px); box-shadow: 0 6px 18px color-mix(in srgb, var(--accent) 40%, transparent); }
   .btn:active { transform: scale(.97); }
@@ -157,13 +158,13 @@
   .swatches { display: flex; gap: 12px; margin: 0 0 40px; flex-wrap: wrap; align-items: center; }
   .swatch {
     width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer; background: var(--c);
-    box-shadow: 0 0 0 0 var(--bg), 0 0 0 0 var(--c); transition: transform .25s var(--ease), box-shadow .25s var(--ease);
+    box-shadow: 0 0 0 0 var(--bg), 0 0 0 0 var(--c); transition: transform .4s var(--ease), box-shadow .4s var(--ease);
   }
-  .swatch:hover { transform: scale(1.1); }
+  .swatch:hover { transform: scale(1.08); }
   .swatch[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--bg), 0 0 0 5px var(--c); }
   .swatch-note { font-size: 15px; color: var(--faint); margin-left: 8px; }
   .yes { margin: 0; display: grid; gap: 0; }
-  .yes div { display: grid; grid-template-columns: 44% 1fr; gap: 24px; padding: 16px 0; border-top: 1px solid var(--line); }
+  .yes div { display: grid; grid-template-columns: 300px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); }
   .yes div:last-child { border-bottom: 1px solid var(--line); }
   .yes dt { font-weight: 600; }
   .yes dd { margin: 0; color: var(--muted); }
@@ -173,8 +174,8 @@
   .tabs { display: inline-flex; position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: 11px; padding: 3px; margin-bottom: 24px; }
   .tabs button { position: relative; z-index: 1; border: 0; background: none; font: 600 15px/1 -apple-system, sans-serif; color: var(--muted); padding: 9px 16px; cursor: pointer; transition: color .25s; }
   .tabs button[aria-selected="true"] { color: var(--ink); }
-  .tabs .pill { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 8px; background: var(--bg); box-shadow: 0 1px 3px rgba(0,0,0,.1); transition: transform .35s var(--ease), width .35s var(--ease); }
-  .panel { display: none; animation: fade .35s var(--ease); }
+  .tabs .pill { position: absolute; top: 3px; bottom: 3px; left: 3px; border-radius: 8px; background: var(--bg); box-shadow: 0 1px 3px rgba(0,0,0,.1); transition: transform .5s var(--ease), width .5s var(--ease); }
+  .panel { display: none; animation: fade .6s var(--ease); }
   .panel.on { display: block; }
   @keyframes fade { from { opacity: 0; transform: translateY(6px); } }
   .steps { list-style: none; margin: 0; padding: 0; counter-reset: s; display: grid; gap: 14px; }
@@ -190,18 +191,23 @@
   /* 6. Good to know */
   details { border-top: 1px solid var(--line); }
   details:last-of-type { border-bottom: 1px solid var(--line); }
-  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 16px 0; }
+  summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; padding: 18px 0; transition: color .3s; }
+  summary:hover { color: #fff; }
+  details { overflow: hidden; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 6px 4px 0 0; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg); transition: transform .3s var(--ease); }
-  details[open] summary::after { transform: rotate(225deg); margin-top: 10px; border-color: var(--accent); }
-  details p { color: var(--muted); margin: -4px 0 18px; font-size: 16px; animation: fade .3s var(--ease); }
+  summary::after { content: ""; flex: none; width: 9px; height: 9px; margin: 6px 4px 0 0; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg); transition: transform .55s var(--ease), margin .55s var(--ease), border-color .4s; }
+  details[open]:not(.closing) summary::after { transform: rotate(225deg); margin-top: 10px; border-color: var(--accent); }
+  details p { color: var(--muted); margin: 0; font-size: 16px; max-width: 40em; }
+  details .a { padding: 0 0 20px; margin-top: -4px; display: grid; gap: 10px; }
+  .snip { margin: 0; font: 13.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 1px solid var(--line); border-radius: 8px; padding: 10px 14px; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; max-width: 40em; }
+  .snip code { font: inherit; background: none; border: 0; padding: 0; }
   details code { font: 13.5px ui-monospace, "SF Mono", Menlo, monospace; background: var(--surface); border: 1px solid var(--line); padding: 1px 6px; border-radius: 5px; overflow-wrap: anywhere; }
 
   footer { margin-top: 112px; padding-top: 28px; border-top: 1px solid var(--line); font-size: 15px; color: var(--faint); display: grid; gap: 10px; }
   footer p { margin: 0; }
   footer a { color: var(--muted); }
 
-  .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s var(--ease), transform .7s var(--ease); }
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 1s var(--ease), transform 1s var(--ease); }
   .reveal.seen { opacity: 1; transform: none; }
 
   @media (max-width: 680px) {
@@ -279,7 +285,7 @@
       </li>
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17"/></svg></span>
-        <div><h3>Seven languages</h3><p>English, Español, Français, Deutsch and&nbsp;more.</p></div>
+        <div><h3>Seven languages</h3><p>English, Español, Deutsch and&nbsp;more.</p></div>
       </li>
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="11" rx="2"/><path d="M12 9.5v11M4 14h16M12 9.5C10.5 6 7 5.5 7 7.8 7 9.2 9.5 9.5 12 9.5Zm0 0c1.5-3.5 5-4 5-1.7 0 1.4-2.5 1.7-5 1.7Z"/></svg></span>
@@ -320,7 +326,7 @@
       <ol class="steps">
         <li><span><a href="__SITE_URL__/Verba.zip">Download Verba</a> and drag it into Applications.</span></li>
         <li><span>Open it. macOS says it <i>could not verify</i> Verba: click <b>Done</b>.</span></li>
-        <li><span>In <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</span></li>
+        <li><span>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</span></li>
         <li><span>Verba appears in the menu bar, top right, and a short welcome walks you&nbsp;through.</span></li>
       </ol>
       <p class="note">The warning comes once: Verba is made by one person and not registered with Apple. Rather skip it? Use&nbsp;Terminal.</p>
@@ -328,10 +334,10 @@
     <div class="panel" id="p-terminal" role="tabpanel">
       <ol class="steps">
         <li><span>Open Terminal: <kbd>⌘</kbd> <kbd>Space</kbd>, type <i>Terminal</i>, <kbd>Return</kbd>.</span></li>
-        <li><span>Paste this line and press <kbd>Return</kbd>. Verba opens by&nbsp;itself.</span></li>
+        <li><span>Paste this line and press <kbd>Return</kbd>.</span></li>
       </ol>
       <div class="cmd"><code id="cmd">curl -fsSL __SITE_URL__/install.sh | sh</code><button type="button" id="copy">Copy</button></div>
-      <p class="note">Same app. No warning, no password. <a href="__SITE_URL__/install.sh">Read the script</a> first, if you&nbsp;like.</p>
+      <p class="note">Verba opens by itself: no warning, no password. <a href="__SITE_URL__/install.sh">Read the script</a> first, if you&nbsp;like.</p>
     </div>
   </section>
 
@@ -339,40 +345,58 @@
     <h2>Good to know</h2>
     <details>
       <summary>What leaves my Mac?</summary>
-      <p>Your voice, never, with the standard setup. Your dictation history stays on your Mac too. Online, Verba only checks this site for new versions, and your Mac downloads each language once. If you add an AI key, your text goes to that service.</p>
+      <div class="a">
+        <p>Your voice, never, with the standard setup. Your dictation history stays on your Mac too. Online, Verba only checks this site for new versions, and your Mac downloads each language once. If you add an AI key, your text goes to that service.</p>
+      </div>
     </details>
     <details>
       <summary>Why does it ask for Accessibility?</summary>
-      <p>To notice your key and type where the cursor is. It reacts to your Verba key only, and the microphone listens only while you hold it.</p>
-    </details>
-    <details>
-      <summary>How do I change the language?</summary>
-      <p>The welcome asks the first time. Later: menu bar icon › Settings › General › I speak. Menus stay in English for now; the code is open if you'd like to translate them.</p>
-    </details>
-    <details>
-      <summary>What is the AI key for?</summary>
-      <p>Nothing you need. With a free key from <a href="https://console.groq.com">Groq</a>, Verba can tidy your text in the tone of each app. Your text then goes to Groq.</p>
+      <div class="a">
+        <p>To notice your key and type where the cursor is. It reacts to your Verba key only, and the microphone listens only while you hold it.</p>
+      </div>
     </details>
     <details>
       <summary>Does it work on a work Mac?</summary>
-      <p>Usually. If your company manages the Mac, its IT may block Open Anyway or the permissions. Ask them first.</p>
+      <div class="a">
+        <p>Usually. If your company manages the Mac, its IT may block Open Anyway or the permissions. Ask them first.</p>
+      </div>
+    </details>
+    <details>
+      <summary>How do I change the language?</summary>
+      <div class="a">
+        <p>The welcome asks the first time. Later: menu bar icon › Settings › General › I speak. Menus stay in English for now; the code is open if you'd like to translate them.</p>
+      </div>
     </details>
     <details>
       <summary>How do I update or remove it?</summary>
-      <p>New versions show up in the menu bar icon: one click, and each one is signed by its maker. To remove Verba, quit it and move it to the Bin. To forget your words and history too: <code>rm -rf ~/Library/Application\ Support/Verba</code></p>
+      <div class="a">
+        <p>New versions show up in the menu bar icon: one click, and each one is signed by its maker. To remove Verba, quit it and move it to the Bin. To forget your words and history too, paste this in&nbsp;Terminal:</p>
+          <pre class="snip"><code>rm -rf ~/Library/Application\ Support/Verba</code></pre>
+      </div>
     </details>
     <details>
-      <summary>Why "Verba"?</summary>
-      <p>It is Latin for "words". The old saying goes <i>verba volant, scripta manent</i>: spoken words fly away, written ones stay. Verba catches them on the&nbsp;way.</p>
+      <summary>What is the AI key for?</summary>
+      <div class="a">
+        <p>Nothing you need. With a free key from <a href="https://console.groq.com">Groq</a>, Verba can tidy your text in the tone of each app. Your text then goes to Groq.</p>
+      </div>
     </details>
     <details>
       <summary>What else is out there?</summary>
-      <p>The Mac's own Dictation is free and built in. <a href="https://wisprflow.ai">Wispr Flow</a> and <a href="https://superwhisper.com">Superwhisper</a> are polished and paid. <a href="https://tryvoiceink.com">VoiceInk</a> and <a href="https://github.com/cjpais/Handy">Handy</a> are open source too.</p>
+      <div class="a">
+        <p>The Mac's own Dictation is free and built in. <a href="https://wisprflow.ai">Wispr Flow</a> and <a href="https://superwhisper.com">Superwhisper</a> are polished and paid. <a href="https://tryvoiceink.com">VoiceInk</a> and <a href="https://github.com/cjpais/Handy">Handy</a> are open source too.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Why "Verba"?</summary>
+      <div class="a">
+        <p>It is Latin for "words". The old saying goes <i>verba volant, scripta manent</i>: spoken words fly away, written ones stay. Verba catches them on the&nbsp;way.</p>
+      </div>
     </details>
   </section>
 
   <footer>
-    <p>Made by Pierluigi Vagliante, from his brother Francesco's Detta and the open source <a href="https://github.com/watzon/pindrop">pindrop</a>. MIT licence: use it, change it, pass it&nbsp;on.</p>
+    <p>Made by Pierluigi Vagliante, from his brother Francesco's Detta and the open source <a href="https://github.com/watzon/pindrop">pindrop</a>.</p>
+    <p>MIT licence: use it, change it, pass it&nbsp;on.</p>
     <p><a href="https://github.com/Piervaglia/verba">Code on GitHub</a> · <a href="https://github.com/Piervaglia/verba/issues/new">Ideas and bugs</a></p>
   </footer>
 </main>
@@ -415,7 +439,8 @@
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT), nodes = [];
     while (walker.nextNode()) nodes.push(walker.currentNode);
     for (let i = nodes.length - 1; i >= 0 && n > 0; i--) {
-      const t = nodes[i].nodeValue.replace(/\s+$/, "");
+      // only the very end of the block has spaces that are not between words
+      const t = i === nodes.length - 1 ? nodes[i].nodeValue.replace(/\s+$/, "") : nodes[i].nodeValue;
       let chars = [...t];
       for (let j = chars.length - 1; j >= 0 && n > 0; j--) if (chars[j] === " ") { chars[j] = "\u00a0"; n--; }
       nodes[i].nodeValue = chars.join("") + nodes[i].nodeValue.slice(t.length);
@@ -426,16 +451,47 @@
       if (!el.offsetParent && !el.closest("details")) continue;
       el.innerHTML = el.dataset.html;
       const width = el.getBoundingClientRect().width;
-      for (let n = 1; n <= 6; n++) {
+      let best = 0, bestScore = -1;
+      for (let n = 0; n <= 8; n++) {
+        if (n) { el.innerHTML = el.dataset.html; glue(el, n); }
         const ls = lines(el);
-        if (ls.length < 2 || ls[ls.length - 1] >= width * 0.38) break;
-        el.innerHTML = el.dataset.html; glue(el, n);
+        if (ls.length < 2) { best = n; break; }
+        // the last line should be long enough, without leaving another line short
+        const score = Math.min(ls[ls.length - 1], Math.min(...ls.slice(0, -1))) / width;
+        if (score > bestScore) { best = n; bestScore = score; }
+        if (ls[ls.length - 1] >= width * 0.45) break;
       }
+      el.innerHTML = el.dataset.html; if (best) glue(el, best);
     }
   }
   let resizing; addEventListener("resize", () => { clearTimeout(resizing); resizing = setTimeout(unwidow, 120); });
   document.fonts.ready.then(unwidow);
-  document.querySelectorAll("details").forEach(d => d.addEventListener("toggle", unwidow));
+  // Questions open and close like butter: the height glides, the answer fades in after it.
+  document.querySelectorAll("details").forEach(d => {
+    const sum = d.querySelector("summary"), body = d.querySelector(".a");
+    let anim = null;
+    sum.addEventListener("click", e => {
+      e.preventDefault();
+      if (reduce) { d.open = !d.open; unwidow(); return; }
+      const closing = d.open && !d.classList.contains("closing");
+      const from = d.offsetHeight;
+      anim?.cancel();
+      if (closing) {
+        d.classList.add("closing");
+        const to = sum.offsetHeight + 1;
+        body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, easing: "ease-out", fill: "forwards" });
+        anim = d.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 480, easing: "cubic-bezier(.22,1,.36,1)" });
+        anim.onfinish = () => { d.open = false; d.classList.remove("closing"); body.getAnimations().forEach(a => a.cancel()); anim = null; };
+      } else {
+        d.classList.remove("closing"); d.open = true; unwidow();
+        const to = d.offsetHeight;
+        body.getAnimations().forEach(a => a.cancel());
+        body.animate([{ opacity: 0, transform: "translateY(-4px)" }, { opacity: 1, transform: "none" }], { duration: 520, delay: 90, easing: "cubic-bezier(.22,1,.36,1)", fill: "backwards" });
+        anim = d.animate([{ height: from + "px" }, { height: to + "px" }], { duration: 640, easing: "cubic-bezier(.22,1,.36,1)" });
+        anim.onfinish = () => (anim = null);
+      }
+    });
+  });
 
   // Install tabs, with a sliding pill.
   const tabs = [...document.querySelectorAll('[role="tab"]')], pill = document.querySelector(".tabs .pill");
