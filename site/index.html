@@ -185,6 +185,7 @@
   .cmd { display: flex; align-items: center; gap: 10px; background: #1d1d1f; color: #f4f4f2; border-radius: 12px; padding: 12px 12px 12px 18px; margin: 18px 0 0; }
   .cmd code { font: 14px/1.45 ui-monospace, "SF Mono", Menlo, monospace; flex: 1; min-width: 0; overflow-wrap: anywhere; }
   .cmd button { flex: none; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: 650 14px/1 -apple-system, sans-serif; background: var(--accent); color: var(--on-accent); transition: background .5s var(--ease); }
+  .needs { color: var(--muted); margin: -16px 0 28px; }
   .note { font-size: 15px; color: var(--faint); margin: 18px 0 0; max-width: 36em; }
   .note a { color: var(--muted); }
 
@@ -285,7 +286,7 @@
       </li>
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><ellipse cx="12" cy="12" rx="3.8" ry="8.5"/><path d="M3.5 12h17"/></svg></span>
-        <div><h3>Seven languages</h3><p>English, Español, Deutsch and&nbsp;more.</p></div>
+        <div><h3>Seven languages</h3><p>English, Español, Français, Deutsch, Português, Italiano,&nbsp;Català.</p></div>
       </li>
       <li>
         <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="9.5" width="16" height="11" rx="2"/><path d="M12 9.5v11M4 14h16M12 9.5C10.5 6 7 5.5 7 7.8 7 9.2 9.5 9.5 12 9.5Zm0 0c1.5-3.5 5-4 5-1.7 0 1.4-2.5 1.7-5 1.7Z"/></svg></span>
@@ -309,7 +310,7 @@
     <dl class="yes">
       <div><dt>Can I use another key?</dt><dd><b>Yes.</b> fn by default, or Control, right&nbsp;⌥, right&nbsp;⌘.</dd></div>
       <div><dt>Can I teach it names and words?</dt><dd><b>Yes.</b> Correct a word once and it&nbsp;sticks.</dd></div>
-      <div><dt>Something I don't like?</dt><dd><b>Change it.</b> The code is <a href="https://github.com/Piervaglia/verba">on GitHub</a>, free to&nbsp;take.</dd></div>
+      <div><dt>Something I don't like?</dt><dd><b>Change it.</b> Most things in Settings, the rest in <a href="https://github.com/Piervaglia/verba">the code</a>.</dd></div>
       <div><dt>Can I add a feature?</dt><dd><b>Yes.</b> Ask any AI assistant to build it. That is how Verba was&nbsp;made.</dd></div>
       <div><dt>Can I suggest something?</dt><dd><b>Yes.</b> <a href="https://github.com/Piervaglia/verba/issues/new">Send an idea</a>, a bug, or a word it keeps getting&nbsp;wrong.</dd></div>
     </dl>
@@ -317,6 +318,7 @@
 
   <section class="reveal" id="install">
     <h2>Install</h2>
+    <p class="needs">For a Mac with Apple silicon (M1 or newer) and macOS 26 Tahoe. Not sure? Apple menu ›&nbsp;About This&nbsp;Mac.</p>
     <div class="tabs" role="tablist">
       <span class="pill" aria-hidden="true"></span>
       <button role="tab" aria-selected="true" data-panel="p-download">Download</button>
@@ -324,9 +326,9 @@
     </div>
     <div class="panel on" id="p-download" role="tabpanel">
       <ol class="steps">
-        <li><span><a href="__SITE_URL__/Verba.zip">Download Verba</a> and drag it into Applications.</span></li>
+        <li><span><a href="__SITE_URL__/Verba.zip">Download Verba</a>, open the zip and drag Verba into Applications.</span></li>
         <li><span>Open it. macOS says it <i>could not verify</i> Verba: click <b>Done</b>.</span></li>
-        <li><span>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>.</span></li>
+        <li><span>Open <b>System Settings › Privacy &amp; Security</b>, scroll down and click <b>Open Anyway</b>. Confirm with your password or Touch&nbsp;ID.</span></li>
         <li><span>Verba appears in the menu bar, top right, and a short welcome walks you&nbsp;through.</span></li>
       </ol>
       <p class="note">The warning comes once: Verba is made by one person and not registered with Apple. Rather skip it? Use&nbsp;Terminal.</p>
@@ -337,7 +339,7 @@
         <li><span>Paste this line and press <kbd>Return</kbd>.</span></li>
       </ol>
       <div class="cmd"><code id="cmd">curl -fsSL __SITE_URL__/install.sh | sh</code><button type="button" id="copy">Copy</button></div>
-      <p class="note">Verba opens by itself: no warning, no password. <a href="__SITE_URL__/install.sh">Read the script</a> first, if you&nbsp;like.</p>
+      <p class="note">Verba opens by itself, without Apple's download warning. <a href="__SITE_URL__/install.sh">Read the script</a> first, if you&nbsp;like.</p>
     </div>
   </section>
 
@@ -346,7 +348,7 @@
     <details>
       <summary>What leaves my Mac?</summary>
       <div class="a">
-        <p>Your voice, never, with the standard setup. Your dictation history stays on your Mac too. Online, Verba only checks this site for new versions, and your Mac downloads each language once. If you add an AI key, your text goes to that service.</p>
+        <p>Your voice, never, with the standard setup. Your dictation history stays on your Mac too. Online, Verba only checks this site for new versions, and your Mac downloads each language once. If you add an AI key, your text goes to that service, and with an online engine your voice&nbsp;too.</p>
       </div>
     </details>
     <details>
@@ -359,6 +361,12 @@
       <summary>Does it work on a work Mac?</summary>
       <div class="a">
         <p>Usually. If your company manages the Mac, its IT may block Open Anyway or the permissions. Ask them first.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Pressing fn opens emojis?</summary>
+      <div class="a">
+        <p>On some Macs fn also opens emojis or Apple's Dictation. Turn that off in System Settings › Keyboard › Press 🌐 key to › Do Nothing. Verba's menu points you there when it&nbsp;matters.</p>
       </div>
     </details>
     <details>
