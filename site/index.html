@@ -8,28 +8,29 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23F5CB4A'/%3E%3Cg fill='%23161616'%3E%3Crect x='17' y='26' width='5' height='12' rx='2.5'/%3E%3Crect x='25' y='20' width='5' height='24' rx='2.5'/%3E%3Crect x='33' y='15' width='5' height='34' rx='2.5'/%3E%3Crect x='41' y='22' width='5' height='20' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #fbfaf7; --surface: #ffffff; --ink: #1b1b1a; --muted: #6b6a65; --faint: #a19f98; --line: #ebe8e1;
+    color-scheme: dark;
+    --bg: #0f0f0e; --surface: #181817; --raised: #252523; --ink: #f4f3ef; --muted: #a8a69f; --faint: #75736c; --line: #262624;
     --accent: #f5cb4a; --on-accent: #161616;
     --ease: cubic-bezier(.2, .8, .2, 1);
-  }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #131312; --surface: #1c1c1b; --ink: #f2f1ed; --muted: #a5a39c; --faint: #6d6b65; --line: #2a2927; }
   }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body {
     margin: 0; background: var(--bg); color: var(--ink);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", sans-serif;
-    -webkit-font-smoothing: antialiased;
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+    font-optical-sizing: auto; font-kerning: normal; text-rendering: optimizeLegibility;
   }
   main { max-width: 768px; margin: 0 auto; padding: 88px 24px 64px; }
   p, li, dd { text-wrap: pretty; }
   h1, h2, dt, summary { text-wrap: balance; }
   a { color: inherit; text-underline-offset: 3px; text-decoration-color: var(--faint); transition: text-decoration-color .2s; }
   a:hover { text-decoration-color: currentColor; }
-  b { font-weight: 620; }
-  section { margin-top: 112px; }
-  h2 { font-size: 28px; line-height: 1.15; letter-spacing: -.018em; margin: 0 0 28px; font-weight: 700; }
+  b { font-weight: 600; }
+  ::selection { background: color-mix(in srgb, var(--accent) 45%, transparent); }
+  section { margin-top: 120px; }
+  h1, h2 { font-family: -apple-system-headline, -apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter", sans-serif; }
+  h2 { font-size: 30px; line-height: 1.12; letter-spacing: -.024em; margin: 0 0 32px; font-weight: 700; }
   .muted { color: var(--muted); }
 
   /* 1. What it is */
@@ -47,9 +48,9 @@
   .ball i:nth-child(4) { height: 18px; animation-delay: -1.1s; }
   .ball i:nth-child(5) { height: 10px; animation-delay: -.35s; }
   @keyframes talk { 50% { transform: scaleY(.5); } }
-  h1 { font-size: 42px; line-height: 1.08; letter-spacing: -.025em; margin: 0; font-weight: 700; }
-  h1 span { color: var(--faint); }
-  .lead { font-size: 21px; line-height: 1.45; color: var(--muted); margin: 24px 0 0; max-width: 30em; }
+  h1 { font-size: 44px; line-height: 1.06; letter-spacing: -.032em; margin: 0; font-weight: 700; }
+  h1 span { color: var(--faint); font-weight: 600; }
+  .lead { font-size: 21px; line-height: 1.45; letter-spacing: -.008em; color: var(--muted); margin: 24px 0 0; max-width: 33em; }
   .lead b { color: var(--ink); font-weight: 600; }
   .actions { display: flex; align-items: center; gap: 20px; margin-top: 32px; flex-wrap: wrap; }
   .btn {
@@ -68,33 +69,44 @@
   /* 2. How it works: the demo */
   .demo {
     margin-top: 72px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px;
-    box-shadow: 0 1px 2px rgba(0,0,0,.03), 0 24px 60px rgba(0,0,0,.06); overflow: hidden; user-select: none;
+    box-shadow: 0 30px 80px rgba(0,0,0,.45); overflow: hidden; user-select: none; -webkit-user-select: none;
   }
   .demo-bar { display: flex; align-items: center; gap: 7px; padding: 13px 16px; border-bottom: 1px solid var(--line); }
   .demo-bar i { width: 11px; height: 11px; border-radius: 50%; background: var(--line); }
-  .demo-bar span { flex: 1; text-align: center; margin-right: 46px; font-size: 13px; color: var(--faint); font-weight: 600; transition: opacity .3s; }
-  .demo-body { padding: 30px 32px; display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: center; min-height: 150px; }
+  .demo-bar span { flex: 1; text-align: center; font-size: 13px; color: var(--faint); font-weight: 600; transition: opacity .3s; }
+  .demo-body { padding: 34px 32px 38px; min-height: 140px; }
   .demo-text { font-size: 21px; line-height: 1.45; min-height: 62px; }
   .demo-text .word { display: inline-block; animation: in .28s var(--ease) both; }
   @keyframes in { from { opacity: 0; transform: translateY(4px); filter: blur(3px); } }
   .caret { display: inline-block; width: 2px; height: 1.1em; background: var(--ink); vertical-align: -3px; margin-left: 2px; animation: blink 1s steps(1) infinite; }
   @keyframes blink { 50% { opacity: 0; } }
-  .key-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 120px; }
-  .keycap {
-    width: 104px; height: 58px; border-radius: 11px; border: 1px solid var(--line); border-bottom-width: 4px;
-    background: var(--bg); display: flex; align-items: flex-end; padding: 7px 11px; cursor: pointer;
-    font: 600 14px/1 -apple-system, sans-serif; color: var(--muted);
-    transition: transform .1s, border-bottom-width .1s, background .2s, color .2s, box-shadow .3s;
+  .deck { border-top: 1px solid var(--line); background: var(--bg); padding: 22px 24px 20px; }
+  .row { display: flex; gap: 7px; }
+  .k {
+    flex: none; width: 76px; height: 60px; border-radius: 10px; background: var(--raised);
+    box-shadow: inset 0 -2px 0 rgba(0,0,0,.35), 0 1px 0 rgba(255,255,255,.04) inset;
+    display: flex; flex-direction: column; justify-content: space-between; padding: 7px 9px;
+    font: 500 11.5px/1 -apple-system, sans-serif; color: #8d8b84;
+    transition: transform .1s, background .2s, color .2s, box-shadow .3s;
   }
-  .keycap.down { transform: translateY(3px); border-bottom-width: 1px; background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 25%, transparent); }
-  .key-hint { font-size: 13px; color: var(--faint); height: 18px; text-align: center; transition: color .2s; }
-  .wave { display: flex; gap: 3px; height: 16px; align-items: center; opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s var(--ease); }
+  .k .t { align-self: flex-end; font-size: 14px; }
+  .k .g { width: 13px; height: 13px; }
+  .k.space { flex: 1; -webkit-mask: linear-gradient(90deg, #000 30%, transparent); mask: linear-gradient(90deg, #000 30%, transparent); }
+  .k.fn { cursor: pointer; color: var(--ink); position: relative; }
+  .k.fn::after {
+    content: ""; position: absolute; inset: -5px; border-radius: 13px; border: 1.5px solid var(--accent);
+    opacity: .55; animation: ping 2.4s var(--ease) infinite;
+  }
+  @keyframes ping { 0% { transform: scale(.96); opacity: .7; } 70%, 100% { transform: scale(1.12); opacity: 0; } }
+  .k.fn.down { transform: translateY(2px); background: var(--accent); color: var(--on-accent); box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 22%, transparent); }
+  .k.fn.down::after { animation: none; opacity: 0; }
+  .key-hint { margin-top: 14px; font-size: 13px; color: var(--faint); min-height: 18px; }
+  .key-hint b { color: var(--muted); font-weight: 600; }
+  .wave { width: 46px; justify-content: flex-end; display: flex; gap: 3px; height: 14px; align-items: center; opacity: 0; transform: scale(.8); transition: opacity .2s, transform .2s var(--ease); }
   .wave.on { opacity: 1; transform: none; }
   .wave i { width: 3px; height: 100%; border-radius: 2px; background: var(--accent); animation: talk .8s ease-in-out infinite; }
   .wave i:nth-child(2) { animation-delay: -.3s; } .wave i:nth-child(3) { animation-delay: -.6s; }
   .wave i:nth-child(4) { animation-delay: -.15s; } .wave i:nth-child(5) { animation-delay: -.45s; }
-  .on-phone { display: none; }
-  .demo-caption { text-align: center; font-size: 14px; color: var(--faint); margin: 14px 0 0; }
 
   /* 3. Three facts */
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin: 0; }
@@ -159,9 +171,8 @@
     h1 { font-size: 31px; }
     .lead { font-size: 18px; }
     .actions { display: none; } .mobile-note { display: block; }
-    .on-desk { display: none; } .on-phone { display: inline; }
-    .demo-body { grid-template-columns: 1fr; padding: 24px; }
-    .key-wrap { justify-self: center; }
+    .demo-body { padding: 24px; }
+    .k { width: 54px; } .k:nth-child(4) { display: none; }
     .three { grid-template-columns: 1fr; gap: 20px; }
     .yes div { grid-template-columns: 1fr; gap: 4px; }
     section { margin-top: 80px; }
@@ -178,7 +189,7 @@
     <div class="ball" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <h1>Verba. <span>Hold a key. Talk. It's&nbsp;written.</span></h1>
   </header>
-  <p class="lead">Dictation for your Mac, made as simple as it gets. <b>Free</b>, <b>open source</b>, and yours to&nbsp;change.</p>
+  <p class="lead">Dictation for your Mac, made as simple as it gets. <b>Free</b>, <b>open&nbsp;source</b>, and yours to&nbsp;change.</p>
   <div class="actions">
     <a class="btn" id="download" href="__SITE_URL__/Verba.zip">
       <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2v9M4 7.5 8 11.5l4-4M3 14h10"/></svg>
@@ -189,17 +200,21 @@
   <p class="mobile-note">Verba is for the Mac. Open this page on your Mac to get&nbsp;it.</p>
 
   <div class="demo reveal" id="demo">
-    <div class="demo-bar"><i></i><i></i><i></i><span id="demo-app">Mail</span></div>
+    <div class="demo-bar"><i></i><i></i><i></i><span id="demo-app">Mail</span><div class="wave" id="demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div>
     <div class="demo-body">
       <div class="demo-text" aria-live="polite"><span id="demo-out"></span><span class="caret"></span></div>
-      <div class="key-wrap">
-        <div class="wave" id="demo-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <div class="keycap" id="demo-key" role="button" tabindex="0" aria-label="Hold to try">control</div>
-        <div class="key-hint" id="demo-hint">hold to try</div>
+    </div>
+    <div class="deck">
+      <div class="row" aria-label="The bottom left of a Mac keyboard">
+        <div class="k fn" id="demo-key" role="button" tabindex="0" aria-label="fn: press and hold to try"><span class="t">fn</span><svg class="g" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="8" cy="8" r="6.3"/><ellipse cx="8" cy="8" rx="2.8" ry="6.3"/><path d="M1.9 8h12.2M3 4.6h10M3 11.4h10"/></svg></div>
+        <div class="k" aria-hidden="true"><span class="t">⌃</span><span>control</span></div>
+        <div class="k" aria-hidden="true"><span class="t">⌥</span><span>option</span></div>
+        <div class="k" aria-hidden="true"><span class="t">⌘</span><span>command</span></div>
+        <div class="k space" aria-hidden="true"></div>
       </div>
+      <div class="key-hint" id="demo-hint">Press and hold <b>fn</b>, the key in the bottom left corner.</div>
     </div>
   </div>
-  <p class="demo-caption"><span class="on-desk">Hold <kbd>control</kbd> on your keyboard to try it here.</span><span class="on-phone">Press and hold the key to try it.</span></p>
 
   <section class="reveal">
     <dl class="three">
@@ -222,7 +237,7 @@
       <span class="swatch-note">Pick one. The app has the same&nbsp;choice.</span>
     </div>
     <dl class="yes">
-      <div><dt>Can I use another key?</dt><dd><b>Yes.</b> Control, fn, right ⌥ or right ⌘.</dd></div>
+      <div><dt>Can I use another key?</dt><dd><b>Yes.</b> fn is the default; Control, right ⌥ or right ⌘ work too.</dd></div>
       <div><dt>Can I teach it names and words?</dt><dd><b>Yes.</b> Fix a word once and it remembers.</dd></div>
       <div><dt>Something I don't like?</dt><dd><b>Change it.</b> The code is <a href="https://github.com/Piervaglia/verba">on GitHub</a>, free to take.</dd></div>
       <div><dt>Can I add a feature?</dt><dd><b>Yes.</b> Open the code with any AI assistant and say what you want. That is how Verba was&nbsp;made.</dd></div>
@@ -329,7 +344,7 @@
   const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && (e.target.classList.add("seen"), io.unobserve(e.target))), { threshold: .15 });
   document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
-  // The demo: plays by itself, and answers the real Control key.
+  // The demo: plays by itself; press and hold the drawn fn key (browsers cannot see the real one; Control stands in).
   const lines = [
     ["Mail", "Hi Sam, Friday works for me. Shall we say one o'clock?"],
     ["Messages", "On my way, ten minutes!"],
@@ -338,17 +353,18 @@
   ];
   const out = $("demo-out"), key = $("demo-key"), wave = $("demo-wave"), hint = $("demo-hint"), app = $("demo-app");
   let next = 0, holding = false, auto = true, busy = false;
+  const idle = hint.innerHTML;
   const wait = ms => new Promise(r => setTimeout(r, ms));
-  function down() { if (holding || busy) return; holding = true; out.textContent = ""; app.textContent = lines[next][0]; key.classList.add("down"); wave.classList.add("on"); hint.textContent = "listening…"; }
+  function down() { if (holding || busy) return; holding = true; out.textContent = ""; app.textContent = lines[next][0]; key.classList.add("down"); wave.classList.add("on"); hint.textContent = "Listening… let go when you are done."; }
   async function up() {
     if (!holding) return; holding = false; busy = true;
-    key.classList.remove("down"); wave.classList.remove("on"); hint.textContent = "written";
+    key.classList.remove("down"); wave.classList.remove("on"); hint.textContent = "Written where the cursor is.";
     const [, text] = lines[next]; next = (next + 1) % lines.length;
     for (const w of text.split(" ")) {
       if (out.childNodes.length) out.appendChild(document.createTextNode(" "));
       const span = document.createElement("span"); span.className = "word"; span.textContent = w; out.appendChild(span); await wait(reduce ? 0 : 60);
     }
-    busy = false; await wait(1400); if (!holding) hint.textContent = "hold to try";
+    busy = false; await wait(1400); if (!holding) hint.innerHTML = idle;
   }
   addEventListener("keydown", e => { if (e.key === "Control" && !e.repeat) { auto = false; down(); } });
   addEventListener("keyup", e => { if (e.key === "Control") up(); });

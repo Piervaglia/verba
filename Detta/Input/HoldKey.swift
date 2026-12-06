@@ -126,10 +126,11 @@ enum HoldKey: String, CaseIterable, Identifiable {
     private static let defaultsKey = "holdKey"
 
     /// Read on every key event, so it is kept in memory rather than asked of UserDefaults.
-    private static var stored = HoldKey(rawValue: UserDefaults.standard.string(forKey: defaultsKey) ?? "") ?? .control
+    private static var stored = HoldKey(rawValue: UserDefaults.standard.string(forKey: defaultsKey) ?? "") ?? .fn
 
-    /// Control by default. fn is the one most dictation apps take, which is the trouble with
-    /// it: two of them on one key both record, and macOS has its own use for 🌐 as well.
+    /// fn by default: bottom left on every Mac keyboard, easy to find without looking. The
+    /// catch is that macOS has its own use for 🌐, and other dictation apps take fn too: the
+    /// welcome says how to quiet the first, and Control is one tap away for the second.
     static var current: HoldKey {
         get { stored }
         set {

@@ -3,7 +3,7 @@
 **Hold a key. Talk. It's written.** Free, open source dictation for the Mac:
 [verba-talk.vercel.app](https://verba-talk.vercel.app)
 
-Hold Control, say what you want to write, let go: the words appear wherever the cursor is, in
+Hold fn, say what you want to write, let go: the words appear wherever the cursor is, in
 any app. Your Mac does the transcription itself, so there is no account and nothing to pay. An
 optional AI key adds a rewrite in the tone of each app.
 
@@ -32,7 +32,7 @@ menu bar, with no window: the first time, a short welcome asks for the two permi
 
 ## Using it
 
-- **Dictate:** hold your key (Control by default), speak, let go.
+- **Dictate:** hold your key (fn, bottom left, by default), speak, let go.
 - **Long dictation:** while holding your key, tap the key next to it, then let go of both.
   Verba keeps listening until you do it again.
 - **Throw away** what you are saying: `esc`.

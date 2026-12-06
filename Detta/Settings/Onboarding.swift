@@ -488,8 +488,8 @@ private struct KeyPage: View {
     @ObservedObject var model: OnboardingModel
 
     private let choices: [(key: HoldKey, cap: String, name: String, note: String)] = [
-        (.control, "⌃", "Control", "Bottom left. The simplest choice."),
-        (.fn, "fn", "fn  🌐", "The one other dictation apps use."),
+        (.fn, "fn", "fn  🌐", "Bottom left corner. Recommended."),
+        (.control, "⌃", "Control", "Right next to fn."),
         (.rightOption, "⌥", "Right Option", "Right of the space bar."),
         (.rightCommand, "⌘", "Right Command", "Next to the space bar."),
     ]
