@@ -6,7 +6,7 @@ import AppKit
 /// microphone. A template image, so macOS colours it for light and dark bars. At rest a ring
 /// with the still bars; while listening a full disc with the bars cut out of it, moving with
 /// the voice; while transcribing the bars ripple on their own. A failure keeps the warning
-/// triangle: it has to look like something went wrong, not like Detta.
+/// triangle: it has to look like something went wrong, not like Verba.
 enum StatusGlyph {
     enum Look: Equatable {
         case rest

@@ -19,3 +19,4 @@ archive/PIANO-*
 archive/*.jpg
 .claude/
 archive/*.png
+archive/

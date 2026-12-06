@@ -574,7 +574,7 @@ final class ControlModel: ObservableObject {
         /// audio is waiting.
         var detail: String
 
-        var verb: String { kind == .copy ? "Copia" : "Riprova" }
+        var verb: String { kind == .copy ? "Copy" : "Retry" }
     }
 
     @Published var display: Display = .rest
@@ -705,10 +705,10 @@ struct ControlContent: View {
             opened(glyph: Image(systemName: "checkmark.circle.fill")
                 .font(.system(size: 17, weight: .semibold))
                 .foregroundStyle(Color(nsColor: .systemGreen))) {
-                Text("Copiato")
+                Text("Copied")
                     .font(.system(size: 13, weight: .semibold))
                     .foregroundStyle(.primary)
-                Text("⌘V per incollare")
+                Text("⌘V to paste")
                     .font(.system(size: 13, weight: .regular))
                     .foregroundStyle(.secondary)
                     .fixedSize()

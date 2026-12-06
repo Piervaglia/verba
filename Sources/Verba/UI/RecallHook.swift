@@ -247,10 +247,10 @@ final class HookModel: ObservableObject {
     }
 
     func noteText(at date: Date) -> String {
-        guard let left = remaining(at: date) else { return "Nascosta · clic per richiamarla" }
+        guard let left = remaining(at: date) else { return "Hidden · click to bring it back" }
         let seconds = Int(left.rounded(.up))
         let time = seconds >= 120 ? "\(Int((Double(seconds) / 60).rounded())) min" : "\(seconds) s"
-        return "Torna tra \(time) · clic per richiamarla"
+        return "Back in \(time) · click to bring it back"
     }
 }
 

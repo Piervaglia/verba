@@ -1,12 +1,12 @@
 # Verba
 
-macOS push-to-talk dictation (Swift/SwiftUI). Called Detta until November 2026: the source folder, the Swift target and a few internal keys (`DettaUpdateURL`, `DettaUpdateKey`) keep that name on purpose, so nothing breaks. Docs: `README.md` (users), `docs/ARCHITECTURE.md`
+macOS push-to-talk dictation (Swift/SwiftUI). Called Detta until November 2026. Sources live in `Sources/Verba`. A few things keep the old name on purpose, so installed copies keep their permissions, data and updates: the bundle id (`com.pierluigivagliante.detta`), the Info.plist keys `DettaUpdateURL` and `DettaUpdateKey`, and the move of the old `Detta` data folder in `AppSupport.swift`. Docs: `README.md` (users), `docs/ARCHITECTURE.md`
 (code map), `docs/CUSTOMIZING.md`, `docs/DISTRIBUTING.md` (release and website). If a `CLAUDE.local.md`
 exists, read it too: it holds the notes of whoever owns this copy.
 
 ## Building
 
-- No Xcode needed: Command Line Tools with Swift 6.2 or later, macOS 26, Apple silicon.
+- No Xcode needed: Command Line Tools with Swift 6.2 or later, macOS 26, Apple silicon. To use Xcode anyway, open `Package.swift`.
 - If the default SDK's SwiftUI fails with "plugin for module 'SwiftUIMacros' not found", build against
   the macOS 26 SDK: `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk make install`.
 - `make check` runs the pure-logic self-check (no test target). Run it before every install.

@@ -20,7 +20,7 @@ BUNDLE_ID="${BUNDLE_ID:-com.pierluigivagliante.detta}"
 VERSION="${VERSION:-2.0.0}"
 BUILD="${BUILD:-$(date +%Y%m%d%H%M)}"
 SIGN_IDENTITY="${SIGN_IDENTITY:--}"
-# Where a copy given to others looks for updates (see Detta/Settings/Updater.swift). Empty
+# Where a copy given to others looks for updates (see Sources/Verba/Settings/Updater.swift). Empty
 # for a build made on this Mac, which then never checks. Set by scripts/release.sh.
 UPDATE_URL="${UPDATE_URL:-}"
 # The public half of the key updates are signed with (scripts/sign_update.swift). An update
@@ -34,10 +34,10 @@ BIN_DIR="$(swift build -c release --arch "$ARCH" --show-bin-path)"
 APP="build/$APP_NAME.app"
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources"
-cp "$BIN_DIR/Detta" "$APP/Contents/MacOS/$APP_NAME"
+cp "$BIN_DIR/Verba" "$APP/Contents/MacOS/$APP_NAME"
 
 # FluidAudio_FluidAudio.bundle is deliberately left out. It holds the lexicon of
-# FluidAudio's text to speech, which Detta never calls: it only transcribes. And
+# FluidAudio's text to speech, which Verba never calls: it only transcribes. And
 # SwiftPM's generated accessor looks for it at the root of the app, where a
 # signed bundle may not keep loose files, so copying it into Resources would
 # put it somewhere nothing reads.
@@ -47,7 +47,7 @@ cp "$BIN_DIR/Detta" "$APP/Contents/MacOS/$APP_NAME"
 ICONSET="build/AppIcon.iconset"
 rm -rf "$ICONSET"
 mkdir -p "$ICONSET"
-cp Detta/Assets.xcassets/AppIcon.appiconset/icon_*.png "$ICONSET/"
+cp Sources/Verba/Assets.xcassets/AppIcon.appiconset/icon_*.png "$ICONSET/"
 iconutil -c icns -o "$APP/Contents/Resources/AppIcon.icns" "$ICONSET"
 rm -rf "$ICONSET"
 
@@ -107,12 +107,12 @@ xattr -cr "$APP"
 # requirement is left to codesign, which ties it to the certificate.
 if [ "$SIGN_IDENTITY" = "-" ]; then
     codesign --force --options runtime --timestamp=none \
-        --entitlements Support/Detta.entitlements \
+        --entitlements Support/Verba.entitlements \
         -r="designated => identifier \"$BUNDLE_ID\"" \
         --sign - "$APP"
 else
     codesign --force --options runtime --timestamp=none \
-        --entitlements Support/Detta.entitlements \
+        --entitlements Support/Verba.entitlements \
         --sign "$SIGN_IDENTITY" "$APP"
 fi
 codesign --verify --strict "$APP"

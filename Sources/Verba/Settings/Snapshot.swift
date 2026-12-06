@@ -58,7 +58,7 @@ enum Snapshot {
             globeActsOnTap: GlobeKey.actsOnTap, flingSeconds: FloatingControl.flingSeconds)
         print("— an ordinary day —")
         ControlMenu.listing(ControlMenu.build(content, actions: actions, target: nil)).forEach { print($0) }
-        content.pending = ControlModel.Pending(kind: .copy, detail: "“Cerca di capire un po' come…”")
+        content.pending = ControlModel.Pending(kind: .copy, detail: "“Have a look at how it…”")
         print("\n— with a dictation waiting —")
         ControlMenu.listing(ControlMenu.build(content, actions: actions, target: nil)).prefix(4).forEach { print($0) }
     }
@@ -70,10 +70,10 @@ enum Snapshot {
         app.setActivationPolicy(.prohibited)
         let screen = CGRect(x: 0, y: 0, width: 1512, height: 945)
         let items: [RadialMenu.Item] = [
-            .init(id: "copyLast", glyph: .symbol("doc.on.doc"), label: "Copia l'ultima dettatura"),
-            .init(id: "history", glyph: .symbol("clock.arrow.circlepath"), label: "Dettature precedenti"),
-            .init(id: "hide", glyph: .symbol("eye.slash"), label: "Nascondi la pallina"),
-            .init(id: "settings", glyph: .symbol("gearshape"), label: "Impostazioni"),
+            .init(id: "copyLast", glyph: .symbol("doc.on.doc"), label: "Copy the last dictation"),
+            .init(id: "history", glyph: .symbol("clock.arrow.circlepath"), label: "Recent dictations"),
+            .init(id: "hide", glyph: .symbol("eye.slash"), label: "Hide the ball"),
+            .init(id: "settings", glyph: .symbol("gearshape"), label: "Settings"),
         ]
         let places: [(String, CGPoint)] = [("topright", CGPoint(x: 1481, y: 914)), ("bottomright", CGPoint(x: 1481, y: 31)),
                                            ("right", CGPoint(x: 1481, y: 470)), ("open", CGPoint(x: 700, y: 500))]
@@ -90,7 +90,7 @@ enum Snapshot {
                 draw(view, size: CGSize(width: RadialPanel.side, height: RadialPanel.side), dark: dark,
                      to: "\(directory)/radial-\(name)\(dark ? "-dark" : "").png")
             }
-            let hideLevel = FloatingControl.hideItems + [.init(id: "back", glyph: .symbol("chevron.backward"), label: "Indietro", tint: .quiet)]
+            let hideLevel = FloatingControl.hideItems + [.init(id: "back", glyph: .symbol("chevron.backward"), label: "Back", tint: .quiet)]
             let second = ZStack {
                 Color(white: dark ? 0.15 : 0.88)
                 RadialMenu.preview(items: hideLevel, ball: CGPoint(x: 1481, y: 914), screen: screen, hovered: 0)

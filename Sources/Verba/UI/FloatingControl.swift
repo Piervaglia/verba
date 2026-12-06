@@ -367,11 +367,11 @@ final class FloatingControl: NSObject {
         let needsTranscribing = entries.contains { $0.text == nil }
         let detail: String
         if entries.count > 1 {
-            detail = "\(entries.count) dettature da recuperare"
+            detail = "\(entries.count) dictations to recover"
         } else if let text = newest.text {
             detail = "“\(History.snippet(text, upTo: 27))”"
         } else {
-            detail = "\(History.length(newest.seconds)) non trascritti"
+            detail = "\(History.length(newest.seconds)) not transcribed"
         }
         return ControlModel.Pending(kind: needsTranscribing ? .retry : .copy, detail: detail)
     }
@@ -466,7 +466,7 @@ final class FloatingControl: NSObject {
                 }
             }
         } else {
-            panel.show(.failed("Non c'è niente di riconoscibile in quella registrazione. Resta nella cronologia."))
+            panel.show(.failed("Nothing recognisable in that recording. It stays in your history."))
             closeFailure(after: 5)
         }
         refreshVisibility()
@@ -729,25 +729,25 @@ final class FloatingControl: NSObject {
         if let pending = content.pending {
             let copies = pending.kind == .copy
             items.append(.init(id: "recover", glyph: .symbol(copies ? "doc.on.doc.fill" : "arrow.clockwise"),
-                               label: copies ? "Copia il testo non inserito" : "Ritrascrivi e copia", tint: .yellow))
-            items.append(.init(id: "dismiss", glyph: .symbol("xmark"), label: "Non mi serve", tint: .quiet))
+                               label: copies ? "Copy the text that did not arrive" : "Transcribe again and copy", tint: .yellow))
+            items.append(.init(id: "dismiss", glyph: .symbol("xmark"), label: "Not needed", tint: .quiet))
         }
         if content.history.contains(where: { $0.text != nil }) {
-            items.append(.init(id: "copyLast", glyph: .symbol("doc.on.doc"), label: "Copia l'ultima dettatura"))
+            items.append(.init(id: "copyLast", glyph: .symbol("doc.on.doc"), label: "Copy the last dictation"))
         }
         // Older dictations are in Settings › History: a list to read, not a button to reach for.
-        items.append(.init(id: "hide", glyph: .symbol("eye.slash"), label: "Nascondi la pallina"))
+        items.append(.init(id: "hide", glyph: .symbol("eye.slash"), label: "Hide the ball"))
         // The fn emoji fix lives in Settings › General, quitting in the menu bar: neither is
         // something reached for in the middle of work.
-        items.append(.init(id: "settings", glyph: .symbol("gearshape"), label: "Impostazioni"))
+        items.append(.init(id: "settings", glyph: .symbol("gearshape"), label: "Settings"))
         return items
     }
 
     static let hideItems: [RadialMenu.Item] = [
-        .init(id: "hide:60", glyph: .text("1′"), label: "Nascondi per 1 minuto"),
-        .init(id: "hide:600", glyph: .text("10′"), label: "Nascondi per 10 minuti"),
-        .init(id: "hide:3600", glyph: .text("1h"), label: "Nascondi per 1 ora"),
-        .init(id: "hide:0", glyph: .symbol("infinity"), label: "Finché non la richiamo"),
+        .init(id: "hide:60", glyph: .text("1′"), label: "Hide for 1 minute"),
+        .init(id: "hide:600", glyph: .text("10′"), label: "Hide for 10 minutes"),
+        .init(id: "hide:3600", glyph: .text("1h"), label: "Hide for 1 hour"),
+        .init(id: "hide:0", glyph: .symbol("infinity"), label: "Until I bring it back"),
     ]
 
     private func chose(_ id: String, at point: CGPoint) {

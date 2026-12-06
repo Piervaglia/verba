@@ -4,12 +4,12 @@ import Combine
 import SwiftUI
 
 @main
-enum Detta {
+enum VerbaApp {
     @MainActor private static var delegate: AppDelegate?
 
     @MainActor
     static func main() {
-        // `Detta --snapshot <pane> <file.png> [--dark] [--height N]` draws one settings pane
+        // `Verba --snapshot <pane> <file.png> [--dark] [--height N]` draws one settings pane
         // to a picture and quits, without a menu bar item, a key tap or a microphone. It is
         // how a change to these screens gets looked at before it is installed.
         if let flag = CommandLine.arguments.firstIndex(of: "--snapshot"), CommandLine.arguments.count > flag + 2 {
@@ -21,7 +21,7 @@ enum Detta {
             EdgeGlow.demo(seconds: seconds)
             return
         }
-        // `Detta --snapshot-ui <dir>` draws the round menu (four places, light and dark), the
+        // `Verba --snapshot-ui <dir>` draws the round menu (four places, light and dark), the
         // recall hook and the menu bar icon to PNGs in <dir>, for looking at them unseen.
         if let flag = CommandLine.arguments.firstIndex(of: "--snapshot-ui"), CommandLine.arguments.count > flag + 1 {
             Snapshot.ui(into: CommandLine.arguments[flag + 1])
@@ -64,7 +64,7 @@ enum Detta {
             return
         }
         let delegate = AppDelegate()
-        Detta.delegate = delegate // NSApplication only holds the delegate weakly
+        VerbaApp.delegate = delegate // NSApplication only holds the delegate weakly
         let app = NSApplication.shared
         app.delegate = delegate
         app.setActivationPolicy(.accessory)

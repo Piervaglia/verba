@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Parakeet (FluidAudio) against Groq on real dictations.
 
-Reads the runs that carry an archived recording (Detta's `keepAudio`), transcribes each
+Reads the runs that carry an archived recording (Verba's `keepAudio`), transcribes each
 with fluidaudiocli, and writes a Markdown report: word error rate against what Groq heard,
 time per clip, and every sentence where they disagree. Groq is the reference, not the truth:
 the disagreements are there to be read, the number only says how often they happen.
@@ -11,7 +11,7 @@ the disagreements are there to be read, the number only says how often they happ
 import argparse, json, re, statistics, subprocess, sys, tempfile
 from pathlib import Path
 
-SUPPORT = Path.home() / "Library/Application Support/Detta"
+SUPPORT = Path.home() / "Library/Application Support/Verba"
 CLI = Path.home() / "Documents/Projects/personal-projects/FluidAudio/.build/release/fluidaudiocli"
 
 
@@ -32,7 +32,7 @@ def wer(ref, hyp):
 
 
 def transcribe(model, wav, vocab):
-    # Detta's own vocabulary, so Parakeet gets the same names Groq is prompted with.
+    # Verba's own vocabulary, so Parakeet gets the same names Groq is prompted with.
     # Boosting bends ordinary words into vocabulary entries ("dimmi" -> "Timmy"), hence --no-vocab.
     extra = ["--custom-vocab", vocab] if vocab else []
     with tempfile.NamedTemporaryFile(suffix=".json") as out:

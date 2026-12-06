@@ -21,7 +21,7 @@ BODY = 824
 RADIUS_RATIO = 185.4 / 824
 SIZES = [16, 32, 128, 256, 512]
 
-OUT = pathlib.Path(__file__).resolve().parent.parent / "Detta/Assets.xcassets/AppIcon.appiconset"
+OUT = pathlib.Path(__file__).resolve().parent.parent / "Sources/Verba/Assets.xcassets/AppIcon.appiconset"
 
 
 def body_bounds(im: Image.Image) -> tuple[int, int, int, int]:

@@ -5,7 +5,7 @@ import SwiftUI
 /// buttons that spring out of it on rings, each with an icon and its name on hover.
 ///
 /// Replaces the list menu on 23/11 at the user's request. `ControlMenu` stays: it is the
-/// reference for what is offered and its wording, it still draws "Dettature precedenti" as a
+/// reference for what is offered and its wording, it still draws "Recent dictations" as a
 /// list (a list is what that is), and `defaults write <bundle id> radialMenu
 /// -bool false` brings the whole list menu back.
 ///
@@ -134,7 +134,7 @@ final class RadialMenu {
         }
         if let next = children(item.id) {
             levelZero = model.buttons.map(\.item)
-            show(next + [Item(id: "back", glyph: .symbol("chevron.backward"), label: "Indietro", tint: .quiet)], level: 1)
+            show(next + [Item(id: "back", glyph: .symbol("chevron.backward"), label: "Back", tint: .quiet)], level: 1)
             return
         }
         let at = CGPoint(x: (panel?.frame.minX ?? 0) + model.buttons[found].center.x,

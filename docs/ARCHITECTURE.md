@@ -37,15 +37,15 @@ Parakeet engine).
 
 | Folder | What is in it |
 |---|---|
-| `Detta/DettaApp.swift` | Entry point, menu bar icon and menu, command-line test modes |
-| `Detta/DictationController.swift` | The state of a dictation, start to finish |
-| `Detta/Audio/` | Microphone, engines (Apple, Parakeet, Groq Whisper, ElevenLabs), sounds |
-| `Detta/Input/` | The key tap and the hold-key logic |
-| `Detta/Context/` | What the app knows: focus, dictionary, learned fixes, styles, languages |
-| `Detta/Output/` | Inserting text, spacing, full stops, delivery check |
-| `Detta/UI/` | The floating ball, its round menu, the edge glow, the menu bar glyph |
-| `Detta/Settings/` | Settings window, welcome guide (`Onboarding.swift`), updater, history, export |
-| `Detta/Stats/` | Time saved and the activity chart |
+| `Sources/Verba/VerbaApp.swift` | Entry point, menu bar icon and menu, command-line test modes |
+| `Sources/Verba/DictationController.swift` | The state of a dictation, start to finish |
+| `Sources/Verba/Audio/` | Microphone, engines (Apple, Parakeet, Groq Whisper, ElevenLabs), sounds |
+| `Sources/Verba/Input/` | The key tap and the hold-key logic |
+| `Sources/Verba/Context/` | What the app knows: focus, dictionary, learned fixes, styles, languages |
+| `Sources/Verba/Output/` | Inserting text, spacing, full stops, delivery check |
+| `Sources/Verba/UI/` | The floating ball, its round menu, the edge glow, the menu bar glyph |
+| `Sources/Verba/Settings/` | Settings window, welcome guide (`Onboarding.swift`), updater, history, export |
+| `Sources/Verba/Stats/` | Time saved and the activity chart |
 | `Tests/main.swift` | The self-check: pure logic only, no test framework |
 | `scripts/` | Build, install, release, installer for friends |
 | `site/` | The one-page website that hands Verba out |

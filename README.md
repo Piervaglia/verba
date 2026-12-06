@@ -1,23 +1,25 @@
 # Verba
 
-**Hold a key. Talk. It's written.** Free, open source dictation for the Mac:
-[verba-talk.vercel.app](https://verba-talk.vercel.app)
+![Verba: hold a key, talk, it's written](site/og.png)
 
-Hold fn, say what you want to write, let go: the words appear wherever the cursor is, in
-any app. Your Mac does the transcription itself, so there is no account and nothing to pay. An
-optional AI key adds a rewrite in the tone of each app.
+**A small dictation toy for the Mac, shared as a gift.** Hold a key, talk, let go: your words
+appear wherever the cursor is, in any app.
 
-Verba is a small gift for friends, and meant to be bent to your taste: change it in Settings,
-or take the code and make it your own.
+It is not a product, and it does not try to be the best. Plenty of good apps do the same thing:
+the Mac's own Dictation (free, built in), [Wispr Flow](https://wisprflow.ai) and
+[Superwhisper](https://superwhisper.com) (polished, paid), [VoiceInk](https://tryvoiceink.com)
+and [Handy](https://github.com/cjpais/Handy) (open source too). Verba is one more: free, simple,
+and easy to bend to your own taste. Page: [verba-talk.vercel.app](https://verba-talk.vercel.app).
 
-## Install
+## Download
 
-Needs macOS 26 or newer on Apple silicon (M1 or later).
+Needs a Mac with Apple silicon (M1 or newer) and macOS 26 Tahoe.
 
-- **Download:** get `Verba.zip` from [the page](https://verba-talk.vercel.app), drag Verba into
-  Applications and open it. macOS says it could not verify Verba: click Done, then
-  System Settings › Privacy & Security › Open Anyway. Only the first time.
-- **Terminal, no warnings:** paste this line.
+- **Download:** get `Verba.zip` from the [latest release](https://github.com/Piervaglia/verba/releases/latest)
+  or [the page](https://verba-talk.vercel.app), open it and drag Verba into Applications. The
+  first time, macOS says it could not verify Verba: click Done, then
+  System Settings › Privacy & Security › Open Anyway, and confirm with your password.
+- **Terminal, no warning:** paste this line.
 
   ```sh
   curl -fsSL https://verba-talk.vercel.app/install.sh | sh
@@ -25,10 +27,11 @@ Needs macOS 26 or newer on Apple silicon (M1 or later).
 
   It downloads Verba into Applications and opens it ([read the script](scripts/install.sh)).
 
-Why the warning: Verba is not registered with Apple (that costs 99 $ a year), so macOS stops it
-when it comes through a browser. Fetched by `curl`, the app is not flagged. Verba lives in the
-menu bar, with no window: the first time, a short welcome asks for the two permissions
-(Microphone, Accessibility), your key and your language, and has you try a first dictation.
+Why the warning: Verba is made by one person and not registered with Apple (that costs 99 $ a
+year), so macOS stops it when it comes through a browser. Verba lives in the menu bar, with no
+window: the first time, a short welcome asks for two permissions (Microphone, Accessibility),
+your key and your language, and has you try a first dictation. Updates arrive from the menu
+bar icon, each one signed.
 
 ## Using it
 
@@ -47,7 +50,7 @@ Português, Italiano and Català. Pick yours in the welcome window, or later in 
 I speak (the list shows each language in its own name, e.g. *Español · Spanish*). The Mac downloads each
 language once. Verba listens for one language at a time: switch there when you switch.
 
-## What stays on the Mac
+## What stays on your Mac
 
 Everything, with the standard setup: the voice is transcribed by macOS's own speech
 recogniser. The dictionary, learned fixes, history and log live in
@@ -55,37 +58,48 @@ recogniser. The dictionary, learned fixes, history and log live in
 each dictation is sent to Groq for the rewrite; with an online engine picked in Settings › AI,
 the audio is sent too.
 
-## Make it yours
+## Build it yourself
 
-Verba is malleable software: small, readable, and meant to be changed. Fork it, change what you
-like, build it with the Command Line Tools alone (no Xcode).
-
-
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how a dictation travels from key to text, and
-  where each part of the code lives.
-- [docs/CUSTOMIZING.md](docs/CUSTOMIZING.md): changing colours, the AI provider, styles, keys.
-- [docs/DISTRIBUTING.md](docs/DISTRIBUTING.md): building a release and putting the page online.
-- `CLAUDE.md` briefs an AI coding assistant on the project: open the folder in Claude Code and
-  ask for the change you want.
+Needs the Xcode Command Line Tools (`xcode-select --install`) with Swift 6.2 or newer. Xcode
+itself is optional: to use it, open `Package.swift`.
 
 ```sh
-make check      # the self-check, run before every install
-make install    # build, copy to /Applications, relaunch
+git clone https://github.com/Piervaglia/verba.git
+cd verba
+make check      # a quick self-check of the logic
+make install    # build, copy to /Applications, open
 ```
+
+If the build stops at "plugin for module 'SwiftUIMacros' not found", point it at the macOS 26
+SDK: `SDKROOT=/Library/Developer/CommandLineTools/SDKs/MacOSX26.5.sdk make install`.
 
 A build of your own does not check for updates, so a release of this copy never replaces it.
 To hand out your own version, give it its own bundle id and update key first
 ([docs/DISTRIBUTING.md](docs/DISTRIBUTING.md)).
 
+## Make it yours
+
+Verba is meant to be changed. Most things are in Settings; the rest is a small, readable Swift
+app.
+
+- [docs/CUSTOMIZING.md](docs/CUSTOMIZING.md): from Settings to code, the easiest changes first.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how a dictation travels from key to text, and
+  where each part lives (`Sources/Verba`).
+- [docs/DISTRIBUTING.md](docs/DISTRIBUTING.md): building a release and putting a page online.
+- [CLAUDE.md](CLAUDE.md) briefs an AI coding assistant: open the folder in Claude Code, or any
+  assistant, and ask for the change you want. That is how most of Verba was made.
+
 ## Ideas and bugs
 
-[Open an issue](https://github.com/Piervaglia/verba/issues/new): an idea, a bug, a word it keeps
-getting wrong. Please never paste your `runs.jsonl`: it holds what you dictated.
+[Open an issue](https://github.com/Piervaglia/verba/issues/new/choose): an idea, a bug, a word it
+keeps getting wrong. Never paste your `runs.jsonl`: it holds what you dictated. Verba is a
+spare-time toy, so answers may be slow; forks are always welcome. More in
+[CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Credits
 
-Verba (called Detta until November 2026) is Francesco's Detta, rewritten from [watzon/pindrop](https://github.com/watzon/pindrop) (MIT);
-this copy is Pierluigi Vagliante's fork, under the MIT licence ([LICENSE](LICENSE)). Parakeet support through
-[FluidAudio](https://github.com/FluidInference/FluidAudio) (Apache 2.0). See
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The original design notes are in
-`archive/README-original-francesco.md`.
+Verba started as Francesco's Detta, itself rewritten from
+[watzon/pindrop](https://github.com/watzon/pindrop) (MIT). This version is by Pierluigi
+Vagliante. On-device Parakeet through [FluidAudio](https://github.com/FluidInference/FluidAudio)
+(Apache 2.0). MIT licence: use it, change it, pass it on ([LICENSE](LICENSE),
+[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)).

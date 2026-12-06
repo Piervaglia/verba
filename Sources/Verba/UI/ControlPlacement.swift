@@ -13,14 +13,14 @@ enum ControlPlacement {
 
         var title: String {
             switch self {
-            case .bottomRight: return "In basso a destra"
-            case .bottomCenter: return "In basso al centro"
-            case .bottomLeft: return "In basso a sinistra"
-            case .middleRight: return "A destra"
-            case .middleLeft: return "A sinistra"
-            case .topRight: return "In alto a destra"
-            case .topCenter: return "In alto al centro"
-            case .topLeft: return "In alto a sinistra"
+            case .bottomRight: return "Bottom right"
+            case .bottomCenter: return "Bottom centre"
+            case .bottomLeft: return "Bottom left"
+            case .middleRight: return "Right"
+            case .middleLeft: return "Left"
+            case .topRight: return "Top right"
+            case .topCenter: return "Top centre"
+            case .topLeft: return "Top left"
             }
         }
     }

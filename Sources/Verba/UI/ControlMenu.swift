@@ -40,10 +40,10 @@ enum ControlMenu {
 
     /// The ways to put the ball away, in seconds. Zero is "until I bring it back".
     static let hideChoices: [(title: String, seconds: TimeInterval, symbol: String)] = [
-        ("Per 1 minuto", 60, "1.circle"),
-        ("Per 10 minuti", 600, "10.circle"),
-        ("Per 1 ora", 3600, "clock"),
-        ("Finché non la richiamo", 0, "eye.slash"),
+        ("For 1 minute", 60, "1.circle"),
+        ("For 10 minutes", 600, "10.circle"),
+        ("For 1 hour", 3600, "clock"),
+        ("Until I bring it back", 0, "eye.slash"),
     ]
 
     private static let clock: DateFormatter = {
@@ -65,36 +65,36 @@ enum ControlMenu {
         // Something waiting comes first: it is why the menu was opened, if it was.
         if let pending = content.pending {
             let copies = pending.kind == .copy
-            menu.addItem(item(copies ? "Copia il testo non inserito" : "Ritrascrivi e copia",
+            menu.addItem(item(copies ? "Copy the text that did not arrive" : "Transcribe again and copy",
                               copies ? "doc.on.doc.fill" : "arrow.clockwise", actions.recover,
                               note: pending.detail, tint: .systemYellow))
-            menu.addItem(item("Non mi serve", "xmark", actions.dismiss, note: "Resta comunque nelle ultime dettature"))
+            menu.addItem(item("Not needed", "xmark", actions.dismiss, note: "It stays in your recent dictations"))
             menu.addItem(.separator())
         }
 
         // The one thing done most: the last text again, one click, with its first words
         // under it so it is clear which one.
         if let last = content.history.first(where: { $0.text != nil }), let text = last.text {
-            let copy = item("Copia l'ultima dettatura", "doc.on.doc", actions.copyEntry,
+            let copy = item("Copy the last dictation", "doc.on.doc", actions.copyEntry,
                             note: History.snippet(text, upTo: 46))
             copy.representedObject = last.id
             copy.toolTip = text
             menu.addItem(copy)
         }
-        let recent = item("Dettature precedenti", "clock.arrow.circlepath", nil)
+        let recent = item("Recent dictations", "clock.arrow.circlepath", nil)
         recent.submenu = historyMenu(content.history, actions: actions, target: target)
         menu.addItem(recent)
         menu.addItem(.separator())
 
-        let hide = item("Nascondi la pallina", "eye.slash", nil,
-                        note: "Oppure lanciala via: sparisce per \(Self.spoken(content.flingSeconds))")
+        let hide = item("Hide the ball", "eye.slash", nil,
+                        note: "Or throw it away: it hides for \(Self.spoken(content.flingSeconds))")
         let choices = NSMenu()
         for choice in hideChoices {
             let entry = NSMenuItem(title: choice.title, action: actions.hide, keyEquivalent: "")
             entry.target = target
             entry.representedObject = choice.seconds
             entry.image = symbol(choice.symbol)
-            if choice.seconds == 0 { entry.subtitle = "Torna dall'icona nella barra in alto" }
+            if choice.seconds == 0 { entry.subtitle = "Bring it back from the menu bar icon" }
             choices.addItem(entry)
         }
         hide.submenu = choices
@@ -104,21 +104,21 @@ enum ControlMenu {
         // The one fix for the emoji panel that is certain is a system setting, which only the
         // user may change. Said here, where the control is, for as long as it applies.
         if content.holdKey == .fn, content.globeActsOnTap {
-            menu.addItem(item("Togli le emoji dal tasto fn…", "globe", actions.keyboardSettings,
-                              note: "In Tastiera, «Premi il tasto 🌐 per»: «Non fare nulla»", tint: .systemYellow))
+            menu.addItem(item("Stop fn from opening emojis…", "globe", actions.keyboardSettings,
+                              note: "Keyboard › Press 🌐 key to › Do Nothing", tint: .systemYellow))
             menu.addItem(.separator())
         }
 
-        menu.addItem(item("Impostazioni…", "gearshape", actions.settings))
-        menu.addItem(item("Esci da Verba", "power", actions.quit))
+        menu.addItem(item("Settings…", "gearshape", actions.settings))
+        menu.addItem(item("Quit Verba", "power", actions.quit))
         return menu
     }
 
-    /// "1 minuto", "10 minuti", "1 ora": for the line under "Nascondi la pallina".
+    /// "1 minute", "10 minuti", "1 hour": for the line under "Hide the ball".
     static func spoken(_ seconds: TimeInterval) -> String {
         let minutes = Int((seconds / 60).rounded())
-        if minutes >= 60, minutes % 60 == 0 { return minutes == 60 ? "1 ora" : "\(minutes / 60) ore" }
-        return minutes == 1 ? "1 minuto" : "\(minutes) minuti"
+        if minutes >= 60, minutes % 60 == 0 { return minutes == 60 ? "1 hour" : "\(minutes / 60) hours" }
+        return minutes == 1 ? "1 minute" : "\(minutes) minutes"
     }
 
     /// The last dictations, newest first. A click copies one; the icon says so, or says that
@@ -128,14 +128,14 @@ enum ControlMenu {
         let menu = NSMenu()
         let shown = entries.filter { $0.text != nil || $0.audio != nil }.prefix(12)
         if shown.isEmpty {
-            let none = NSMenuItem(title: "Ancora nessuna dettatura", action: nil, keyEquivalent: "")
+            let none = NSMenuItem(title: "No dictations yet", action: nil, keyEquivalent: "")
             none.image = symbol("waveform")
             menu.addItem(none)
         }
         for entry in shown {
             let time = entry.at.map(clock.string(from:)) ?? ""
             let words = entry.text.map { History.snippet($0, upTo: 52) }
-                ?? "\(History.length(entry.seconds)) da ritrascrivere"
+                ?? "\(History.length(entry.seconds)) to transcribe again"
             let line = NSMenuItem(title: "\(time)   \(words)", action: actions.copyEntry, keyEquivalent: "")
             line.target = target
             line.representedObject = entry.id
@@ -145,7 +145,7 @@ enum ControlMenu {
             menu.addItem(line)
         }
         menu.addItem(.separator())
-        let all = NSMenuItem(title: "Tutta la cronologia…", action: actions.history, keyEquivalent: "")
+        let all = NSMenuItem(title: "All history…", action: actions.history, keyEquivalent: "")
         all.target = target
         all.image = symbol("list.bullet.rectangle")
         menu.addItem(all)
